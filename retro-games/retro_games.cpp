@@ -406,8 +406,7 @@ bool winControl(int l[ROWS][COLUMNS], char v[ROWS][COLUMNS],int minesP) {
 	return won;
 }
 
-int main() {
-	srand(time(0));
+void minesweeper() {
 	bool gameOver = false;
 	bool won = false;
 	bool firstMove = true;
@@ -435,7 +434,7 @@ int main() {
 		cout << endl << "      MINESWEEPER" << endl;
 		cout << "------------------------" << endl;
 		cout << "1. New game" << endl << "2. Load game" << endl << "3. Exit" << endl;
-		cin >>loadOption;
+		cin >> loadOption;
 		if (cin.fail()) {
 			cin.clear();
 			cin.ignore(numeric_limits<streamsize>::max(), '\n');
@@ -457,7 +456,7 @@ int main() {
 			}
 			loadLogicGrid(logicGrid);
 			loadVisualGrid(visualGrid);
-			
+
 			mines = 0;
 			for (int j = 0;j < ROWS;j++) {
 				for (int i = 0;i < COLUMNS;i++) {
@@ -466,13 +465,13 @@ int main() {
 			}
 			if (mines == 0) mines = easyMines;
 
-			
+
 			firstMove = false;
 			printGrid(visualGrid, firstMove, mines);
 			start_time = steady_clock::now();
 		}
 		if (loadOption == 3) {
-			return 0;
+			return;
 
 		}
 		if (loadOption != 1 && loadOption != 2 && loadOption != 3) {
@@ -641,7 +640,7 @@ int main() {
 						break;
 					}
 					system("cls");
-					gameOver = revealCell(logicGrid, visualGrid, cellCI, cellI,true);
+					gameOver = revealCell(logicGrid, visualGrid, cellCI, cellI, true);
 					printGrid(visualGrid, firstMove, mines);
 
 					if (gameOver) {
@@ -649,7 +648,7 @@ int main() {
 						printFinalGrid(visualGrid, logicGrid);
 						cout << endl << "Game over" << endl;
 						saveGame(logicGrid, visualGrid, 0);
-						return 0;
+						return;
 					}
 					won = winControl(logicGrid, visualGrid, mines);
 
@@ -659,7 +658,7 @@ int main() {
 						auto elapsed = duration_cast<seconds>(end_time - start_time).count();
 						cout << "Time: " << formatTimeStr(elapsed) << endl;
 						saveGame(logicGrid, visualGrid, 0);
-						return 0;
+						return;
 					}
 					int current_seconds = duration_cast<seconds>(steady_clock::now() - start_time).count() + time;
 					saveGame(logicGrid, visualGrid, current_seconds);
@@ -723,7 +722,7 @@ int main() {
 						auto elapsed = duration_cast<seconds>(end_time - start_time).count();
 						cout << "Time: " << formatTimeStr(elapsed) << endl;
 						saveGame(logicGrid, visualGrid, 0);
-						return 0;
+						return;
 					}
 					int current_seconds = duration_cast<seconds>(steady_clock::now() - start_time).count() + time;
 					saveGame(logicGrid, visualGrid, current_seconds);
@@ -732,4 +731,83 @@ int main() {
 
 		}
 	}
+}
+//NEED TO MAKE TIC TAC TOE
+void ticTacToe() {
+	cout << "-----------------" << endl;
+	cout << "   TIC TAC TOE   " << endl;
+	cout << "-----------------" << endl;
+	cout << "1. One player    " << endl;
+	cout << "2. Two players   " << endl;
+	int mode;
+	cin >> mode;
+	switch (mode) {
+	case 1: {
+
+	}
+	case 2: {
+
+	}
+	}
+}
+//NEED TO MAKE SUDOKU
+void sudoku() {
+	cout << "-----------------" << endl;
+	cout << "      SUDOKU     " << endl;
+	cout << "-----------------" << endl;
+	cout << "1. Easy          " << endl;
+	cout << "2. Medium        " << endl;
+	cout << "3. Hard          " << endl;
+	int difficult;
+	cin >> difficult;
+	switch (difficult) {
+	case 1: {
+
+	}
+	case 2: {
+
+	}
+	case 3: {
+
+	}
+	}
+}
+//IMPLEMENT THE FUNCTION INPUTCONTROL FROM OTHER WEEKS PROJECTS
+int main() {
+	srand(time(0));
+	cout << "-----------------" << endl;
+	cout << "   RETRO GAMES   " << endl;
+	cout << "-----------------" << endl;
+	cout << "1. minesweeper" << endl;
+	cout << "2. tic tac toe" << endl;
+	cout << "3. sudoku     " << endl;
+	cout << "4. exit       " << endl;
+	int game;
+	cin >> game;
+	switch(game) {
+	case 1: {
+		system("cls");
+		minesweeper();
+		break;
+	}
+	case 2: {
+		system("cls");
+		ticTacToe();
+		break;
+	}
+	case 3: {
+		system("cls");
+		sudoku();
+		break;
+	}
+	case 4: {
+		system("cls");
+		cout << "Thanks for playing!" << endl;
+		cout << "(press enter to exit)" << endl;
+		cin.ignore();
+		cin.get();
+		break;
+	}
+	}
+	return 0;
 }
