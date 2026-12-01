@@ -733,19 +733,34 @@ void minesweeper() {
 	}
 }
 
-void ticGrid() {
+void ticGrid(char grid[3][3]) {
 	cout << "-----------------" << endl;
 	cout << "   TIC TAC TOE   " << endl;
 	cout << "-----------------" << endl;
-	cout << "     |     |     " << endl;
-	cout << "-----+-----+-----" << endl;
-	cout << "     |     |     " << endl;
-	cout << "-----+-----+-----" << endl;
-	cout << "     |     |     " << endl;
-
+	for (int i = 0;i < 3;i++) {
+		for (int j = 0;j < 3;j++){
+			cout << "  ";
+			if (grid[i][j] == '?') {
+				cout << " ";
+			}
+			else {
+				cout << grid[i][j];
+			}
+			cout << "  ";
+			if(j < 2){
+				cout << "|";
+			}
+		}
+		cout << endl;
+		if (i < 2) {
+			cout << "-----+-----+-----";
+		}
+		cout << endl;
+	}
 }
 
 void instructions() {
+	system("cls");
 	cout << "To select a cell you have to inesrt a number from 1-9" << endl;
 	cout << "Using this system" << endl<<endl;
 	cout << "-----------------" << endl;
@@ -755,7 +770,6 @@ void instructions() {
 	cout << "-----+-----+-----" << endl;
 	cout << "  7  |  8  |  9  " << endl;
 	cout << "(press enter to start)" << endl<<endl;
-	cin.ignore();
 	cin.get();
 	system("cls");
 	return;
@@ -782,27 +796,27 @@ int ticGame(char grid[3][3], int player, string player1, string player2) {
 				break;
 			}
 			case 2: {
-				if (grid[1][0] != '?') {
-					cout << "Cell already taken, choose another one" << endl;
-					continue;
-				}
-				grid[1][0] = 'X';
-				break;
-			}
-			case 3: {
-				if (grid[2][0] != '?') {
-					cout << "Cell already taken, choose another one" << endl;
-					continue;
-				}
-				grid[2][0] = 'X';
-				break;
-			}
-			case 4: {
 				if (grid[0][1] != '?') {
 					cout << "Cell already taken, choose another one" << endl;
 					continue;
 				}
 				grid[0][1] = 'X';
+				break;
+			}
+			case 3: {
+				if (grid[0][2] != '?') {
+					cout << "Cell already taken, choose another one" << endl;
+					continue;
+				}
+				grid[0][2] = 'X';
+				break;
+			}
+			case 4: {
+				if (grid[1][0] != '?') {
+					cout << "Cell already taken, choose another one" << endl;
+					continue;
+				}
+				grid[1][0] = 'X';
 				break;
 			}
 			case 5: {
@@ -814,27 +828,27 @@ int ticGame(char grid[3][3], int player, string player1, string player2) {
 				break;
 			}
 			case 6: {
-				if (grid[2][1] != '?') {
-					cout << "Cell already taken, choose another one" << endl;
-					continue;
-				}
-				grid[2][1] = 'X';
-				break;
-			}
-			case 7: {
-				if (grid[0][2] != '?') {
-					cout << "Cell already taken, choose another one" << endl;
-					continue;
-				}
-				grid[0][2] = 'X';
-				break;
-			}
-			case 8: {
 				if (grid[1][2] != '?') {
 					cout << "Cell already taken, choose another one" << endl;
 					continue;
 				}
 				grid[1][2] = 'X';
+				break;
+			}
+			case 7: {
+				if (grid[2][0] != '?') {
+					cout << "Cell already taken, choose another one" << endl;
+					continue;
+				}
+				grid[2][0] = 'X';
+				break;
+			}
+			case 8: {
+				if (grid[2][1] != '?') {
+					cout << "Cell already taken, choose another one" << endl;
+					continue;
+				}
+				grid[2][1] = 'X';
 				break;
 			}
 			case 9: {
@@ -858,27 +872,27 @@ int ticGame(char grid[3][3], int player, string player1, string player2) {
 				break;
 			}
 			case 2: {
-				if (grid[1][0] != '?') {
-					cout << "Cell already taken, choose another one" << endl;
-					continue;
-				}
-				grid[1][0] = 'O';
-				break;
-			}
-			case 3: {
-				if (grid[2][0] != '?') {
-					cout << "Cell already taken, choose another one" << endl;
-					continue;
-				}
-				grid[2][0] = 'O';
-				break;
-			}
-			case 4: {
 				if (grid[0][1] != '?') {
 					cout << "Cell already taken, choose another one" << endl;
 					continue;
 				}
 				grid[0][1] = 'O';
+				break;
+			}
+			case 3: {
+				if (grid[0][2] != '?') {
+					cout << "Cell already taken, choose another one" << endl;
+					continue;
+				}
+				grid[0][2] = 'O';
+				break;
+			}
+			case 4: {
+				if (grid[1][0] != '?') {
+					cout << "Cell already taken, choose another one" << endl;
+					continue;
+				}
+				grid[1][0] = 'O';
 				break;
 			}
 			case 5: {
@@ -890,27 +904,27 @@ int ticGame(char grid[3][3], int player, string player1, string player2) {
 				break;
 			}
 			case 6: {
-				if (grid[2][1] != '?') {
-					cout << "Cell already taken, choose another one" << endl;
-					continue;
-				}
-				grid[2][1] = 'O';
-				break;
-			}
-			case 7: {
-				if (grid[0][2] != '?') {
-					cout << "Cell already taken, choose another one" << endl;
-					continue;
-				}
-				grid[0][2] = 'O';
-				break;
-			}
-			case 8: {
 				if (grid[1][2] != '?') {
 					cout << "Cell already taken, choose another one" << endl;
 					continue;
 				}
 				grid[1][2] = 'O';
+				break;
+			}
+			case 7: {
+				if (grid[2][0] != '?') {
+					cout << "Cell already taken, choose another one" << endl;
+					continue;
+				}
+				grid[2][0] = 'O';
+				break;
+			}
+			case 8: {
+				if (grid[2][1] != '?') {
+					cout << "Cell already taken, choose another one" << endl;
+					continue;
+				}
+				grid[2][1] = 'O';
 				break;
 			}
 			case 9: {
@@ -958,6 +972,7 @@ void ticTacToe() {
 		system("cls");
 		string player1;
 		string player2;
+		cin.ignore(numeric_limits<streamsize>::max(), '\n');
 		cout << "Enter player 1 name: ";
 		getline(cin, player1);
 		cout << "Enter player 2 name: ";
@@ -965,7 +980,9 @@ void ticTacToe() {
 		instructions();
 		int player = 1; //1 player one, 2 player two
 		while (true) {
+			ticGrid(grid);
 			player = ticGame(grid, player, player1, player2);
+			system("cls");
 		}
 	}
 	}
