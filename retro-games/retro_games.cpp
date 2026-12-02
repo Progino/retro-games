@@ -761,21 +761,25 @@ void ticGrid(char grid[3][3]) {
 
 void instructions() {
 	system("cls");
-	cout << "To select a cell you have to inesrt a number from 1-9" << endl;
+	cout << "-----------------" << endl;
+	cout << "   INSTRUCTIONS   " << endl;
+	cout << "-----------------" << endl << endl;
+	cout << "To select a cell" << endl;
+	cout << "inesrt a number from 1-9" << endl;
 	cout << "Using this system" << endl<<endl;
 	cout << "-----------------" << endl;
 	cout << "  1  |  2  |  3  " << endl;
 	cout << "-----+-----+-----" << endl;
 	cout << "  4  |  5  |  6  " << endl;
 	cout << "-----+-----+-----" << endl;
-	cout << "  7  |  8  |  9  " << endl;
-	cout << "(press enter to start)" << endl<<endl;
+	cout << "  7  |  8  |  9  " << endl<<endl;
+	cout << "(press enter to start)" << endl;
 	cin.get();
 	system("cls");
 	return;
 }
 
-int ticGame(char grid[3][3], int player, string player1, string player2) {
+void ticGame(char grid[3][3], int player, string player1, string player2) {
 	if (player == 1) {
 		cout << player1 << "'s turn" << endl;
 	}
@@ -940,14 +944,90 @@ int ticGame(char grid[3][3], int player, string player1, string player2) {
 		break;
 	}
 
+	return;
+}
 
+bool ticWon(char grid[3][3], int player){
+	bool won = false;
 	if (player == 1) {
-		player = 2;
+		if (grid[0][0] == 'X' && grid[0][1] == 'X' && grid[0][2] == 'X'){
+			won = true;
+			return won;
+		}
+		if (grid[1][0] == 'X' && grid[1][1] == 'X' && grid[1][2] == 'X'){
+			won = true;
+			return won;
+		}
+		if (grid[2][0] == 'X' && grid[2][1] == 'X' && grid[2][2] == 'X'){
+			won = true;
+			return won;
+		}
+		if (grid[0][0] == 'X' && grid[1][0] == 'X' && grid[2][0] == 'X'){
+			won = true;
+			return won;
+		}
+		if (grid[0][1] == 'X' && grid[1][1] == 'X' && grid[2][1] == 'X'){
+			won = true;
+			return won;
+		}
+		if (grid[0][2] == 'X' && grid[1][2] == 'X' && grid[2][2] == 'X'){
+			won = true;
+			return won;
+		}
+		if (grid[0][0] == 'X' && grid[1][1] == 'X' && grid[2][2] == 'X'){
+			won = true;
+			return won;
+		}
+		if (grid[0][2] == 'X' && grid[1][1] == 'X' && grid[2][0] == 'X'){
+			won = true;
+			return won;
+		}
 	}
 	else if (player == 2) {
-		player = 1;
+		if (grid[0][0] == 'O' && grid[0][1] == 'O' && grid[0][2] == 'O') {
+			won = true;
+			return won;
+		}
+		if (grid[1][0] == 'O' && grid[1][1] == 'O' && grid[1][2] == 'O') {
+			won = true;
+			return won;
+		}
+		if (grid[2][0] == 'O' && grid[2][1] == 'O' && grid[2][2] == 'O') {
+			won = true;
+			return won;
+		}
+		if (grid[0][0] == 'O' && grid[1][0] == 'O' && grid[2][0] == 'O') {
+			won = true;
+			return won;
+		}
+		if (grid[0][1] == 'O' && grid[1][1] == 'O' && grid[2][1] == 'O') {
+			won = true;
+			return won;
+		}
+		if (grid[0][2] == 'O' && grid[1][2] == 'O' && grid[2][2] == 'O') {
+			won = true;
+			return won;
+		}
+		if (grid[0][0] == 'O' && grid[1][1] == 'O' && grid[2][2] == 'O') {
+			won = true;
+			return won;
+		}
+		if (grid[0][2] == 'O' && grid[1][1] == 'O' && grid[2][0] == 'O') {
+			won = true;
+			return won;
+		}
 	}
-	return player;
+	return won;
+}
+
+bool ticPar(char grid[3][3]) {
+	if (grid[0][0] != '?' && grid[0][1] != '?' && grid[0][2] != '?' && grid[1][0] != '?' && grid[1][1] != '?' && grid[1][2] != '?' && grid[2][0] != '?' && grid[2][1] != '?' && grid[2][2] != '?') {
+		cout << "It's a tie" << endl;
+		return true;
+	}
+	else {
+		return false;
+	}
 }
 //NEED TO MAKE TIC TAC TOe
 void ticTacToe() {
@@ -972,6 +1052,8 @@ void ticTacToe() {
 		system("cls");
 		string player1;
 		string player2;
+		bool won = false;
+		bool full = false;
 		cin.ignore(numeric_limits<streamsize>::max(), '\n');
 		cout << "Enter player 1 name: ";
 		getline(cin, player1);
@@ -979,11 +1061,35 @@ void ticTacToe() {
 		getline(cin, player2);
 		instructions();
 		int player = 1; //1 player one, 2 player two
-		while (true) {
+		while (!full) {
 			ticGrid(grid);
-			player = ticGame(grid, player, player1, player2);
+			ticGame(grid, player, player1, player2);
+			won = ticWon(grid, player);
 			system("cls");
+			if (won) {
+				if (player == 1) {
+					cout <<endl<< player1 << " won!!!" << endl<<endl;
+					break;
+				}
+				else if (player == 2) {
+					cout << endl << player2 << " won!!!" << endl << endl;
+					break;
+				}
+			}
+			if (player == 1) {
+				player = 2;
+			}
+			else if (player == 2) {
+				player = 1;
+			}
+			full = ticPar(grid);
 		}
+		ticGrid(grid);
+		cout << endl << "(Press enter to exit)" << endl;
+		cin.ignore(numeric_limits<streamsize>::max(), '\n');
+		cin.get();
+		system("cls");
+		return;
 	}
 	}
 }
