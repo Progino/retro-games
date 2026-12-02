@@ -15,6 +15,28 @@ using namespace std::chrono;
 
 const string FILENAME = "minesweeper.txt";
 
+int inputControl(int min, int max) {
+	int input;
+	while (true) {
+		cin >> input;
+		if (cin.fail()) {
+			cin.clear();
+			cin.ignore(numeric_limits<streamsize>::max(), '\n');
+			cout << "Insert a valid action" << endl;
+			continue;
+		}
+		else if (input < min || input > max) {
+			cin.ignore(numeric_limits<streamsize>::max(), '\n');
+			cout << "Insert a valis action" << endl;
+			continue;
+		}
+		else {
+			cin.ignore(numeric_limits<streamsize>::max(), '\n');
+			return input;
+		}
+	}
+}
+
 void saveGame(int l[ROWS][COLUMNS], char v[ROWS][COLUMNS], int time) {
 	ofstream file(FILENAME);
 	if (!file.is_open()) {
@@ -425,25 +447,13 @@ void minesweeper() {
 	int mediumMines = 15;
 	int hardMines = 25;
 	int mines = easyMines;
-	int difficulty;
-
 	int time = 0;
 
 	while (true) {
-		int loadOption;
 		cout << endl << "      MINESWEEPER" << endl;
 		cout << "------------------------" << endl;
 		cout << "1. New game" << endl << "2. Load game" << endl << "3. Exit" << endl;
-		cin >> loadOption;
-		if (cin.fail()) {
-			cin.clear();
-			cin.ignore(numeric_limits<streamsize>::max(), '\n');
-			cout << "Insert a valid option" << endl;
-			continue;
-		}
-		else {
-			cin.ignore(numeric_limits<streamsize>::max(), '\n');
-		}
+		int loadOption = inputControl(1, 3);
 		if (loadOption == 1) {
 			system("cls");
 		}
@@ -474,26 +484,13 @@ void minesweeper() {
 			return;
 
 		}
-		if (loadOption != 1 && loadOption != 2 && loadOption != 3) {
-			cout << "Insert a valid option" << endl;
-			continue;
-		}
 
 		while (firstMove) {
 			cout << "Select the difficulty: " << endl;
 			cout << "1. Easy(5 mines)" << endl;
 			cout << "2. Medium(15 mines)" << endl;
 			cout << "3. Hard(25 mines)" << endl;
-			cin >> difficulty;
-			if (cin.fail()) {
-				cin.clear();
-				cin.ignore(numeric_limits<streamsize>::max(), '\n');
-				cout << "Insert a valid option" << endl;
-				continue;
-			}
-			else {
-				cin.ignore(numeric_limits<streamsize>::max(), '\n');
-			}
+			int difficulty = inputControl(1, 3);
 			switch (difficulty) {
 			case 1:
 				mines = easyMines;
@@ -504,9 +501,6 @@ void minesweeper() {
 			case 3:
 				mines = hardMines;
 				break;
-			default:
-				cout << "Insert a valid option" << endl;
-				continue;
 			}
 			system("cls");
 			break;
@@ -546,25 +540,10 @@ void minesweeper() {
 						break;
 					}
 				}
-				while (true) {
-					cout << "select the first cell(number)" << endl;
-					cin >> cellI;
-					if (cin.fail()) {
-						cin.clear();
-						cin.ignore(numeric_limits<streamsize>::max(), '\n');
-						cout << "Insert a valid coordinate" << endl;
-						continue;
-					}
-					else {
-						cin.ignore(numeric_limits<streamsize>::max(), '\n');
-					}
-					if (cellI > 10 || cellI < 1) {
-						cout << "Insert a valid coordinate" << endl;
-						continue;
-					}
-					cellI--;
-					break;
-				}
+				cout << "select the first cell(number)" << endl;
+				cellI = inputControl(1, 10);
+				cellI--;
+
 				addMines(logicGrid, cellCI, cellI, mines);
 				firstMove = false;
 				start_time = steady_clock::now();
@@ -574,26 +553,9 @@ void minesweeper() {
 				saveGame(logicGrid, visualGrid, time);
 			}
 			else {
-				int decision;
-				while (true) {
-					cout << endl << "Add a flag or dig" << endl;
-					cout << "1. dig" << endl << "2. flag" << endl;
-					cin >> decision;
-					if (cin.fail()) {
-						cin.clear();
-						cin.ignore(numeric_limits<streamsize>::max(), '\n');
-						cout << "Insert a valid action" << endl;
-						continue;
-					}
-					else {
-						cin.ignore(numeric_limits<streamsize>::max(), '\n');
-					}
-					if (decision != 1 && decision != 2) {
-						cout << "Insert a valid action" << endl;
-						continue;
-					}
-					break;
-				}
+				cout << endl << "Add a flag or dig" << endl;
+				cout << "1. dig" << endl << "2. flag" << endl;
+				int decision = inputControl(1, 2);
 				if (decision == 1) {
 					while (true) {
 						cout << endl << "select the cell(letter)" << endl;
@@ -620,25 +582,10 @@ void minesweeper() {
 							break;
 						}
 					}
-					while (true) {
-						cout << "select the cell(number)" << endl;
-						cin >> cellI;
-						if (cin.fail()) {
-							cin.clear();
-							cin.ignore(numeric_limits<streamsize>::max(), '\n');
-							cout << "Insert a valid coordinate" << endl;
-							continue;
-						}
-						else {
-							cin.ignore(numeric_limits<streamsize>::max(), '\n');
-						}
-						if (cellI > 10 || cellI < 1) {
-							cout << "Insert a valid coordinate" << endl;
-							continue;
-						}
-						cellI--;
-						break;
-					}
+					cout << "select the cell(number)" << endl;
+					cellI = inputControl(1, 10);
+					cellI--;
+
 					system("cls");
 					gameOver = revealCell(logicGrid, visualGrid, cellCI, cellI, true);
 					printGrid(visualGrid, firstMove, mines);
@@ -691,25 +638,10 @@ void minesweeper() {
 								break;
 							}
 						}
-						while (true) {
-							cout << "select the cell(number)" << endl;
-							cin >> cellI;
-							if (cin.fail()) {
-								cin.clear();
-								cin.ignore(numeric_limits<streamsize>::max(), '\n');
-								cout << "Insert a valid coordinate" << endl;
-								continue;
-							}
-							else {
-								cin.ignore(numeric_limits<streamsize>::max(), '\n');
-							}
-							if (cellI > 10 || cellI < 1) {
-								cout << "Insert a valid coordinate" << endl;
-								continue;
-							}
-							cellI--;
-							break;
-						}
+						cout << "select the cell(number)" << endl;
+						cellI = inputControl(1, 10);
+						cellI--;
+
 						occupied = addFlag(visualGrid, cellCI, cellI);
 					}
 					system("cls");
@@ -787,8 +719,7 @@ void ticGame(char grid[3][3], int player, string player1, string player2) {
 		cout << player2 << "'s turn" << endl;
 	}
 	while (true) {
-		int position;
-		cin >> position;
+		int position = inputControl(1, 9);
 		if (player == 1) {
 			switch (position) {
 			case 1: {
@@ -1042,8 +973,7 @@ void ticTacToe() {
 	cout << "-----------------" << endl;
 	cout << "1. One player    " << endl;
 	cout << "2. Two players   " << endl;
-	int mode;
-	cin >> mode;
+	int mode = inputControl(1, 2);
 	switch (mode) {
 	case 1: {
 
@@ -1054,7 +984,6 @@ void ticTacToe() {
 		string player2;
 		bool won = false;
 		bool full = false;
-		cin.ignore(numeric_limits<streamsize>::max(), '\n');
 		cout << "Enter player 1 name: ";
 		getline(cin, player1);
 		cout << "Enter player 2 name: ";
@@ -1086,7 +1015,6 @@ void ticTacToe() {
 		}
 		ticGrid(grid);
 		cout << endl << "(Press enter to exit)" << endl;
-		cin.ignore(numeric_limits<streamsize>::max(), '\n');
 		cin.get();
 		system("cls");
 		return;
@@ -1125,8 +1053,7 @@ int main() {
 	cout << "2. tic tac toe" << endl;
 	cout << "3. sudoku     " << endl;
 	cout << "4. exit       " << endl;
-	int game;
-	cin >> game;
+	int game = inputControl(1, 4);
 	switch(game) {
 	case 1: {
 		system("cls");
@@ -1147,7 +1074,6 @@ int main() {
 		system("cls");
 		cout << "Thanks for playing!" << endl;
 		cout << "(press enter to exit)" << endl;
-		cin.ignore();
 		cin.get();
 		break;
 	}
