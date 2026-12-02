@@ -878,6 +878,164 @@ void ticGame(char grid[3][3], int player, string player1, string player2) {
 	return;
 }
 
+void ticGameBot(char grid[3][3], int player) {
+	if (player == 1) {
+		cout << "Your turn" << endl;
+	}
+	else if (player == 2) {
+		cout << "bot's turn" << endl;
+	}
+	if (player == 1) {
+		while (true) {
+			int position = inputControl(1, 9);
+			switch (position) {
+			case 1: {
+				if (grid[0][0] != '?') {
+					cout << "Cell already taken, choose another one" << endl;
+					continue;
+				}
+				grid[0][0] = 'X';
+				return;
+			}
+			case 2: {
+				if (grid[0][1] != '?') {
+					cout << "Cell already taken, choose another one" << endl;
+					continue;
+				}
+				grid[0][1] = 'X';
+				return;
+			}
+			case 3: {
+				if (grid[0][2] != '?') {
+					cout << "Cell already taken, choose another one" << endl;
+					continue;
+				}
+				grid[0][2] = 'X';
+				return;
+			}
+			case 4: {
+				if (grid[1][0] != '?') {
+					cout << "Cell already taken, choose another one" << endl;
+					continue;
+				}
+				grid[1][0] = 'X';
+				return;
+			}
+			case 5: {
+				if (grid[1][1] != '?') {
+					cout << "Cell already taken, choose another one" << endl;
+					continue;
+				}
+				grid[1][1] = 'X';
+				return;
+			}
+			case 6: {
+				if (grid[1][2] != '?') {
+					cout << "Cell already taken, choose another one" << endl;
+					continue;
+				}
+				grid[1][2] = 'X';
+				return;
+			}
+			case 7: {
+				if (grid[2][0] != '?') {
+					cout << "Cell already taken, choose another one" << endl;
+					continue;
+				}
+				grid[2][0] = 'X';
+				return;
+			}
+			case 8: {
+				if (grid[2][1] != '?') {
+					cout << "Cell already taken, choose another one" << endl;
+					continue;
+				}
+				grid[2][1] = 'X';
+				return;
+			}
+			case 9: {
+				if (grid[2][2] != '?') {
+					cout << "Cell already taken, choose another one" << endl;
+					continue;
+				}
+				grid[2][2] = 'X';
+				return;
+			}
+			}
+		}
+	}
+	else if(player == 2) {
+		while (true) {
+			int position = rand() % 9 + 1;
+			switch (position) {
+			case 1: {
+				if (grid[0][0] != '?') {
+					continue;
+				}
+				grid[0][0] = 'O';
+				return;
+			}
+			case 2: {
+				if (grid[0][1] != '?') {
+					continue;
+				}
+				grid[0][1] = 'O';
+				return;
+			}
+			case 3: {
+				if (grid[0][2] != '?') {
+					continue;
+				}
+				grid[0][2] = 'O';
+				return;
+			}
+			case 4: {
+				if (grid[1][0] != '?') {
+					continue;
+				}
+				grid[1][0] = 'O';
+				return;
+			}
+			case 5: {
+				if (grid[1][1] != '?') {
+					continue;
+				}
+				grid[1][1] = 'O';
+				return;
+			}
+			case 6: {
+				if (grid[1][2] != '?') {
+					continue;
+				}
+				grid[1][2] = 'O';
+				return;
+			}
+			case 7: {
+				if (grid[2][0] != '?') {
+					continue;
+				}
+				grid[2][0] = 'O';
+				return;
+			}
+			case 8: {
+				if (grid[2][1] != '?') {
+					continue;
+				}
+				grid[2][1] = 'O';
+				return;
+			}
+			case 9: {
+				if (grid[2][2] != '?') {
+					continue;
+				}
+				grid[2][2] = 'O';
+				return;
+			}
+			}
+		}
+	}
+}
+
 bool ticWon(char grid[3][3], int player){
 	bool won = false;
 	if (player == 1) {
@@ -976,7 +1134,49 @@ void ticTacToe() {
 	int mode = inputControl(1, 2);
 	switch (mode) {
 	case 1: {
-
+		system("cls");
+		bool won = false;
+		bool full = false;
+		instructions();
+		int player = 1;
+		while (!full) {
+			ticGrid(grid);
+			ticGameBot(grid, player);
+			won = ticWon(grid, player);
+			if (won) {
+				system("cls");
+				if (player == 1) {
+					cout << endl << "You win!" << endl << endl;
+					break;
+				}
+				else if (player == 2) {
+					cout << endl << "The bot won" << endl << endl;
+					break;
+				}
+			}
+			system("cls");
+			full = ticPar(grid);
+			if (full) {
+				break;
+			}
+			if (player == 1) {
+				player = 2;
+			}
+			else if (player == 2) {
+				ticGrid(grid);
+				cout << endl<<endl << "(press enter to continue)" << endl;
+				cin.get();
+				system("cls");
+				player = 1;
+			}
+			system("cls");
+			
+		}
+		ticGrid(grid);
+		cout << endl << "(Press enter to exit)" << endl;
+		cin.get();
+		system("cls");
+		return;
 	}
 	case 2: {
 		system("cls");
