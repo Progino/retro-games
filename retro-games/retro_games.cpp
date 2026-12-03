@@ -14,6 +14,8 @@ using namespace std;
 using namespace std::chrono;
 
 const string FILENAME = "minesweeper.txt";
+const string TICONE = "ticTacToeOne.txt";
+const string TICTWO = "ticTacToeTwo.txt";
 
 int inputControl(int min, int max) {
 	int input;
@@ -665,6 +667,108 @@ void minesweeper() {
 	}
 }
 
+void saveTicOne(char g[3][3],int p) {
+	ofstream file(TICONE);
+	if (!file.is_open()) {
+		cout << "Unable to save the file" << endl;
+		return;
+	}
+
+	file << p <<";"<< endl;
+
+	for (int i = 0;i < 3;i++) {
+		for (int j = 0;j < 3;j++) {
+			file << g[i][j] << ";";
+		}
+	}
+	file << endl;
+	file.close();
+}
+
+void saveTicTwo(string p1,string p2,char g[3][3],int p) {
+	ofstream file(TICTWO);
+	if (!file.is_open()) {
+		cout << "Unable to save the file" << endl;
+		return;
+	}
+
+	file << p <<";" << p1 << ";" << p2 << endl;
+	for (int i = 0;i < 3; i++) {
+		for (int j = 0;j < 3;j++) {
+			file << g[i][j] << ";";
+		}
+	}
+	file << endl;
+	file.close();
+}
+
+bool loadTicOne(char g[3][3],int &p) {
+	ifstream file(TICONE);
+	if (!file.is_open() || file.peek() == ifstream::traits_type::eof()) {
+		cout << "Unable to save the file" << endl;
+		return false;
+	}
+
+	string line;
+	if (getline(file, line)) {
+		stringstream ss(line);
+		string player;
+		if (getline(ss, player, ';') && !player.empty()) {
+			p = stoi(player);
+		}		
+	}
+
+	if (getline(file, line)) {
+		stringstream ss(line);
+		string position;
+		for (int i = 0;i < 3;i++) {
+			for (int j = 0; j < 3;j++) {
+				if (getline(ss, position, ';') && !position.empty()) {
+					g[i][j] = position[0];
+				}
+			}
+		}
+	}
+	file.close();
+	return true;
+}
+
+bool loadTicTwo(string &p1,string &p2,char g[3][3],int &p) {
+	ifstream file(TICTWO);
+	if (!file.is_open() || file.peek() == ifstream::traits_type::eof()) {
+		cout << "Unable to save the file" << endl;
+		return false;
+	}
+
+	string line;
+	if (getline(file, line)) {
+		stringstream ss(line);
+		string player;
+		string player1;
+		string player2;
+		getline(ss, player, ';');
+		p = stoi(player);
+		getline(ss, player1, ';');
+		p1 = player1;
+		getline(ss, player2, ';');
+		p2 = player2;
+	}
+
+	if (getline(file, line)) {
+		stringstream ss(line);
+		string position;
+		for (int i = 0;i < 3;i++) {
+			for (int j = 0;j < 3;j++) {
+				if (getline(ss, position, ';') && !position.empty()) {
+					g[i][j] = position[0];
+				}
+			}
+		}
+	}
+	file.close();
+	return true;
+}
+
 void ticGrid(char grid[3][3]) {
 	cout << "-----------------" << endl;
 	cout << "   TIC TAC TOE   " << endl;
@@ -1118,7 +1222,7 @@ bool ticPar(char grid[3][3]) {
 		return false;
 	}
 }
-//NEED TO MAKE TIC TAC TOe
+
 void ticTacToe() {
 	char grid[3][3];
 	for (int j = 0; j < 3; j++) {
@@ -1135,89 +1239,205 @@ void ticTacToe() {
 	switch (mode) {
 	case 1: {
 		system("cls");
-		bool won = false;
-		bool full = false;
-		instructions();
-		int player = 1;
-		while (!full) {
-			ticGrid(grid);
-			ticGameBot(grid, player);
-			won = ticWon(grid, player);
-			if (won) {
-				system("cls");
-				if (player == 1) {
-					cout << endl << "You win!" << endl << endl;
+		cout << "1. New game" << endl;
+		cout << "2. Load game" << endl;
+		int load = inputControl(1, 2);
+		if (load == 1) {
+			bool won = false;
+			bool full = false;
+			instructions();
+			int player = 1;
+			while (!full) {
+				ticGrid(grid);
+				ticGameBot(grid, player);
+				won = ticWon(grid, player);
+				if (won) {
+					system("cls");
+					if (player == 1) {
+						cout << endl << "You win!" << endl << endl;
+					}
+					else if (player == 2) {
+						cout << endl << "The bot won" << endl << endl;
+					}
+					ofstream(TICONE, ios::trunc).close();
 					break;
+				}
+				system("cls");
+				full = ticPar(grid);
+				if (full) {
+					ofstream(TICONE, ios::trunc).close();
+					break;
+				}
+				if (player == 1) {
+					player = 2;
 				}
 				else if (player == 2) {
-					cout << endl << "The bot won" << endl << endl;
-					break;
+					ticGrid(grid);
+					cout << endl << endl << "(press enter to continue)" << endl;
+					cin.get();
+					system("cls");
+					player = 1;
 				}
+				saveTicOne(grid, player);
+				system("cls");
+
 			}
+			ticGrid(grid);
+			cout << endl << "(Press enter to exit)" << endl;
+			cin.get();
 			system("cls");
-			full = ticPar(grid);
-			if (full) {
-				break;
-			}
-			if (player == 1) {
-				player = 2;
-			}
-			else if (player == 2) {
-				ticGrid(grid);
-				cout << endl<<endl << "(press enter to continue)" << endl;
+			return;
+		}
+		else if (load == 2) {
+			bool won = false;
+			bool full = false;
+			int player = 1;
+			if (!loadTicOne(grid, player)) {
+				cout << "(press enter to exit)" << endl;
 				cin.get();
 				system("cls");
-				player = 1;
+				return;
 			}
+			while (!full) {
+				ticGrid(grid);
+				ticGameBot(grid, player);
+				won = ticWon(grid, player);
+				if (won) {
+					system("cls");
+					if (player == 1) {
+						cout << endl << "You win!" << endl << endl;
+					}
+					else if (player == 2) {
+						cout << endl << "The bot won" << endl << endl;
+					}
+					ofstream(TICONE, ios::trunc).close();
+					break;
+				}
+				system("cls");
+				full = ticPar(grid);
+				if (full) {
+					ofstream(TICONE, ios::trunc).close();
+					break;
+				}
+				if (player == 1) {
+					player = 2;
+				}
+				else if (player == 2) {
+					ticGrid(grid);
+					cout << endl << endl << "(press enter to continue)" << endl;
+					cin.get();
+					system("cls");
+					player = 1;
+				}
+				saveTicOne(grid, player);
+				system("cls");
+
+			}
+			ticGrid(grid);
+			cout << endl << "(Press enter to exit)" << endl;
+			cin.get();
 			system("cls");
-			
+			return;
 		}
-		ticGrid(grid);
-		cout << endl << "(Press enter to exit)" << endl;
-		cin.get();
-		system("cls");
-		return;
 	}
 	case 2: {
 		system("cls");
-		string player1;
-		string player2;
-		bool won = false;
-		bool full = false;
-		cout << "Enter player 1 name: ";
-		getline(cin, player1);
-		cout << "Enter player 2 name: ";
-		getline(cin, player2);
-		instructions();
-		int player = 1; //1 player one, 2 player two
-		while (!full) {
-			ticGrid(grid);
-			ticGame(grid, player, player1, player2);
-			won = ticWon(grid, player);
+		cout << "1. New game" << endl;
+		cout << "2. Load game" << endl;
+		int load = inputControl(1, 2);
+		if (load == 1) {
 			system("cls");
-			if (won) {
-				if (player == 1) {
-					cout <<endl<< player1 << " won!!!" << endl<<endl;
+			string player1;
+			string player2;
+			bool won = false;
+			bool full = false;
+			cout << "Enter player 1 name: ";
+			getline(cin, player1);
+			cout << "Enter player 2 name: ";
+			getline(cin, player2);
+			instructions();
+			int player = 1; //1 player one, 2 player two
+			while (!full) {
+				ticGrid(grid);
+				ticGame(grid, player, player1, player2);
+				won = ticWon(grid, player);
+				system("cls");
+				if (won) {
+					if (player == 1) {
+						cout << endl << player1 << " won!!!" << endl << endl;
+					}
+					else if (player == 2) {
+						cout << endl << player2 << " won!!!" << endl << endl;
+					}
+					ofstream(TICTWO, ios::trunc).close();
 					break;
+				}
+				if (player == 1) {
+					player = 2;
 				}
 				else if (player == 2) {
-					cout << endl << player2 << " won!!!" << endl << endl;
+					player = 1;
+				}
+				full = ticPar(grid);
+				if (full) {
+					ofstream(TICTWO, ios::trunc).close();
 					break;
 				}
+				saveTicTwo(player1, player2, grid, player);
 			}
-			if (player == 1) {
-				player = 2;
-			}
-			else if (player == 2) {
-				player = 1;
-			}
-			full = ticPar(grid);
+			ticGrid(grid);
+			cout << endl << "(Press enter to exit)" << endl;
+			cin.get();
+			system("cls");
+			return;
 		}
-		ticGrid(grid);
-		cout << endl << "(Press enter to exit)" << endl;
-		cin.get();
-		system("cls");
-		return;
+		else if (load == 2) {
+			system("cls");
+			string player1;
+			string player2;
+			bool won = false;
+			bool full = false;
+			int player = 1;
+			if (!loadTicTwo(player1, player2, grid, player)) {
+				cout << "(Press enter to exit)" << endl;
+				cin.get();
+				system("cls");
+				return;
+			}
+			while (!full) {
+				ticGrid(grid);
+				ticGame(grid, player, player1, player2);
+				won = ticWon(grid, player);
+				system("cls");
+				if (won) {
+					if (player == 1) {
+						cout << endl << player1 << " won!!!" << endl << endl;
+					}
+					else if (player == 2) {
+						cout << endl << player2 << " won!!!" << endl << endl;
+					}
+					ofstream(TICTWO, ios::trunc).close();
+					break;
+				}
+				if (player == 1) {
+					player = 2;
+				}
+				else if (player == 2) {
+					player = 1;
+				}
+				full = ticPar(grid);
+				if(full) {
+					ofstream(TICTWO, ios::trunc).close();
+					break;
+				}
+				saveTicTwo(player1, player2, grid, player);
+			}
+			ticGrid(grid);
+			cout << endl << "(Press enter to exit)" << endl;
+			cin.get();
+			system("cls");
+			return;
+		}
 	}
 	}
 }
