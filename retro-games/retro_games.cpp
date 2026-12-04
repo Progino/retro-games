@@ -1441,7 +1441,45 @@ void ticTacToe() {
 	}
 	}
 }
-//NEED TO MAKE SUDOKU
+
+void soduGridG(int grid[9][9]) {
+	for (int i = 0;i < 9;i++) {
+		for (int j = 0;j < 9;j++) {
+			grid[i][j] = 0;
+		}
+	}
+}
+
+void soduGrid(int grid[9][9]) {
+	char letters[9]{ 'A','B','C','D','E','F','G','H','I' };
+
+	cout << "     1   2   3   4   5   6   7   8   9  " << endl;
+	cout << "   |----------+-----------+-----------|" << endl;
+	for (int i = 0; i < 9;i++) {
+		cout << " " << letters[i] << " |";
+		for (int j = 0;j < 9;j++) {
+			if (grid[i][j] == 0) {
+				cout << ".";
+			}
+			else {
+				cout << grid[i][j];
+			}
+
+			if ((j + 1) % 3 == 0) {
+				cout << " | ";
+			}
+			else {
+				cout << "   ";
+			}
+		}
+		cout << endl;
+		if ((i + 1) % 3 == 0) {
+			cout << "   |----------+-----------+-----------|" << endl;
+
+		}
+	}
+}
+
 void sudoku() {
 	cout << "-----------------" << endl;
 	cout << "      SUDOKU     " << endl;
@@ -1453,7 +1491,9 @@ void sudoku() {
 	cin >> difficult;
 	switch (difficult) {
 	case 1: {
-
+		int grid[9][9];
+		soduGridG(grid);
+		soduGrid(grid);
 	}
 	case 2: {
 
@@ -1463,7 +1503,7 @@ void sudoku() {
 	}
 	}
 }
-//IMPLEMENT THE FUNCTION INPUTCONTROL FROM OTHER WEEKS PROJECTS
+
 int main() {
 	srand(time(0));
 	cout << "-----------------" << endl;
