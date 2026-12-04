@@ -1442,14 +1442,6 @@ void ticTacToe() {
 	}
 }
 
-void soduGridG(int grid[9][9]) {
-	for (int i = 0;i < 9;i++) {
-		for (int j = 0;j < 9;j++) {
-			grid[i][j] = 0;
-		}
-	}
-}
-
 void soduGrid(int grid[9][9]) {
 	char letters[9]{ 'A','B','C','D','E','F','G','H','I' };
 
@@ -1480,6 +1472,78 @@ void soduGrid(int grid[9][9]) {
 	}
 }
 
+void soduGenerate(int grid[9][9]) {
+	int row[9][9] = { 0 };
+	int column[9][9] = { 0 };
+	int box[9][9] = { 0 };
+
+	int n;
+	for (int i = 0; i < 9; i++) {
+		for (int j = 0; j < 9;j++) {
+			int tries = 0;
+			while (true) {
+				bool rowB = false;
+				bool columnB = false;
+				bool boxB = false;
+				n = rand() % 9 + 1;
+				for (int a = 0;a < 9;a++) {
+					if (row[i][a] == n) {
+						rowB = true;
+					}
+				}
+				for (int a = 0; a < 9; a++) {
+					if (column[a][j] == n) {
+						columnB = true;
+					}
+				}
+				int b;
+				if (i < 3 && j < 3) b = 0;
+				else if (i < 3 && j < 6 && j >= 3) b = 1;
+				else if (i < 3 && j < 9 && j >= 6) b = 2;
+				else if (i < 6 && i >= 3 && j < 3) b = 3;
+				else if (i < 6 && i >= 3 && j < 6 && j >= 3) b = 4;
+				else if (i < 6 && i >= 3 && j < 9 && j >= 6) b = 5;
+				else if (i < 9 && i >= 6 && j < 3) b = 6;
+				else if (i < 9 && i >= 6 && j < 6 && j >= 3) b = 7;
+				else if (i < 9 && i >= 6 && j < 9 && j >= 6) b = 8;
+				
+				for (int a = 0; a < 9; a++) {
+					if (box[b][a] == n) {
+						boxB = true;
+					}
+				}
+
+				if (!rowB && !columnB && !boxB) {
+					grid[i][j] = n;
+					row[i][j] = n;
+					column[i][j] = n;
+					for (int a = 0; a < 9; a++) {
+						if (box[b][a] == 0) {
+							box[b][a] = n;
+							break;
+						}
+					}
+					break;
+				}
+				tries++;
+				if (tries > 50) {
+					for (int a = 0; a < 9; a++) {
+						for (int c = 0;c < 9;c++) {
+							grid[a][c] = 0;
+							row[a][c] = 0;
+							column[a][c] = 0;
+							box[a][c] = 0;
+						}
+					}
+					i = 0;
+					j = -1;
+					break;
+				}
+			}
+		}
+	}
+}
+
 void sudoku() {
 	cout << "-----------------" << endl;
 	cout << "      SUDOKU     " << endl;
@@ -1492,7 +1556,7 @@ void sudoku() {
 	switch (difficult) {
 	case 1: {
 		int grid[9][9];
-		soduGridG(grid);
+		soduGenerate(grid);
 		soduGrid(grid);
 	}
 	case 2: {
