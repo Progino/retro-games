@@ -1544,6 +1544,41 @@ void soduGenerate(int grid[9][9]) {
 	}
 }
 
+void soduDelete(int grid[9][9],int difficulty) {
+	int eliminate = 0;
+
+	int goal = 0;
+	switch (difficulty) {
+	case 1: {
+		goal = 43;
+		break;
+	}
+	case 2: {
+		goal = 49;
+		break;
+	}
+	case 3: {
+		goal = 55;
+		break;
+	}
+	}
+
+	while (eliminate < goal) {
+		for (int i = 0; i < 9;i++) {
+			for (int j = 0;j < 9;j++) {
+				int p = rand() % 2;
+				if (p == 0 && grid[i][j]) {
+					grid[i][j] = 0;
+					eliminate++;
+				}
+				if (eliminate == goal) {
+					return;
+				}
+			}
+		}
+	}
+}
+
 void sudoku() {
 	cout << "-----------------" << endl;
 	cout << "      SUDOKU     " << endl;
@@ -1551,19 +1586,26 @@ void sudoku() {
 	cout << "1. Easy          " << endl;
 	cout << "2. Medium        " << endl;
 	cout << "3. Hard          " << endl;
+
+	int grid[9][9];
+	soduGenerate(grid);
 	int difficult;
 	cin >> difficult;
 	switch (difficult) {
 	case 1: {
-		int grid[9][9];
-		soduGenerate(grid);
+		soduDelete(grid, 1);
 		soduGrid(grid);
+		break;
 	}
 	case 2: {
-
+		soduDelete(grid, 2);
+		soduGrid(grid);
+		break;
 	}
 	case 3: {
-
+		soduDelete(grid, 3);
+		soduGrid(grid);
+		break;
 	}
 	}
 }
