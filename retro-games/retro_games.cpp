@@ -1442,7 +1442,7 @@ void ticTacToe() {
 	}
 }
 
-void soduGrid(int grid[9][9]) {
+void soduGrid(int grid[9][9],bool stay[9][9]) {
 	char letters[9]{ 'A','B','C','D','E','F','G','H','I' };
 
 	cout << "    1   2   3   4   5   6   7   8   9  " << endl;
@@ -1454,7 +1454,12 @@ void soduGrid(int grid[9][9]) {
 				cout << ".";
 			}
 			else {
-				cout << grid[i][j];
+				if (stay[i][j] == true) {
+					cout << "\033[36m" << grid[i][j] << "\033[0m";
+				}
+				else {
+					cout << grid[i][j];
+				}
 			}
 
 			if ((j + 1) % 3 == 0) {
@@ -1544,7 +1549,7 @@ void soduGenerate(int grid[9][9]) {
 	}
 }
 
-void soduDelete(int grid[9][9],int difficulty) {
+void soduDelete(int grid[9][9],bool stay[9][9], int difficulty) {
 	int eliminate = 0;
 
 	int goal = 0;
@@ -1572,6 +1577,13 @@ void soduDelete(int grid[9][9],int difficulty) {
 					eliminate++;
 				}
 				if (eliminate == goal) {
+					for (int i = 0;i < 9;i++) {
+						for (int j = 0;j < 9;j++) {
+							if (grid[i][j] != 0) {
+								stay[i][j] = true;
+							}
+						}
+					}
 					return;
 				}
 			}
@@ -1579,14 +1591,36 @@ void soduDelete(int grid[9][9],int difficulty) {
 	}
 }
 
-void soduPlay(int grid[9][9]) {
+void soduPlay(int grid[9][9],bool stay[9][9]) {
 	char letters[9]{ 'A','B','C','D','E','F','G','H','I' };
 	char cellC;
 	int cell;
 	int cellI;
+	int option;
+	while (true) {
+		cout << "1. add number" << endl;
+		cout << "2. delete number" << endl;
+		option = inputControl(1, 2);
+		if (option == 2) {
+			bool first = true;
+			for (int i = 0;i < 9;i++) {
+				for (int j = 0;j < 9;j++) {
+					if (grid[i][j] != 0 && stay[i][j] != true) {
+						first = false;
+						break;
+					}
+				}
+			}
+			if (first) {
+				cout << "Can't delete a cell yet" << endl;
+				continue;
+			}
+		}
+		break;
+	}
 	while (true) {
 		while (true) {
-			cout << "select the first cell(letter)" << endl;
+			cout << "select the cell(letter)" << endl;
 
 			string letterInput;
 			cin >> letterInput;
@@ -1611,19 +1645,36 @@ void soduPlay(int grid[9][9]) {
 
 			break;
 		}
-		cout << "select the first cell(number)" << endl;
+		cout << "select the cell(number)" << endl;
 		cellI = inputControl(1, 9);
 		cellI--;
-		if (grid[cell][cellI] != 0) {
-			cout << "Cell already discovered" << endl;
-			continue;
+		if (option == 1) {
+			if (grid[cell][cellI] != 0) {
+				cout << "Cell already discovered" << endl;
+				continue;
+			}
+		}
+		else if (option == 2) {
+			if (stay[cell][cellI] == true) {
+				cout << "Can't delete this cell" << endl;
+				continue;
+			}
+			if (grid[cell][cellI] == 0) {
+				cout << "Can't delete this cell" << endl;
+				continue;
+			}
 		}
 		break;
 	}
-
-	cout << "Insert the value: " << endl;
-	grid[cell][cellI] = inputControl(1, 9);
-	return;
+	if (option == 1) {
+		cout << "Insert the value: " << endl;
+		grid[cell][cellI] = inputControl(1, 9);
+		return;
+	}
+	else if (option == 2) {
+		grid[cell][cellI] = 0;
+		return;
+	}
 }
 
 bool soduWin(int grid[9][9]) {
@@ -1690,7 +1741,7 @@ bool soduWin(int grid[9][9]) {
 	}
 	return true;
 }
-
+//add instructions
 void sudoku() {
 	cout << "-----------------" << endl;
 	cout << "      SUDOKU     " << endl;
@@ -1700,48 +1751,49 @@ void sudoku() {
 	cout << "3. Hard          " << endl;
 
 	int grid[9][9];
+	bool stay[9][9] = { false };
 	soduGenerate(grid);
 	int difficult;
 	bool win = false;
 	cin >> difficult;
 	switch (difficult) {
 	case 1: {
-		soduDelete(grid, 1);
+		soduDelete(grid,stay, 1);
 		system("cls");
-		soduGrid(grid);
+		soduGrid(grid,stay);
 		while (!win) {
-			soduPlay(grid);
+			soduPlay(grid,stay);
 			system("cls");
-			soduGrid(grid);
+			soduGrid(grid,stay);
 			win = soduWin(grid);
 		}
-		cout << "You win" << endl;
+		cout << "YOU WIN!!!" << endl;
 		break;
 	}
 	case 2: {
-		soduDelete(grid, 1);
+		soduDelete(grid, stay, 2);
 		system("cls");
-		soduGrid(grid);
+		soduGrid(grid, stay);
 		while (!win) {
-			soduPlay(grid);
+			soduPlay(grid, stay);
 			system("cls");
-			soduGrid(grid);
+			soduGrid(grid, stay);
 			win = soduWin(grid);
 		}
-		cout << "You win" << endl;
+		cout << "YOU WIN!!!" << endl;
 		break;
 	}
 	case 3: {
-		soduDelete(grid, 1);
+		soduDelete(grid, stay, 3);
 		system("cls");
-		soduGrid(grid);
+		soduGrid(grid, stay);
 		while (!win) {
-			soduPlay(grid);
+			soduPlay(grid, stay);
 			system("cls");
-			soduGrid(grid);
+			soduGrid(grid, stay);
 			win = soduWin(grid);
 		}
-		cout << "You win" << endl;
+		cout << "YOU WIN!!!" << endl;
 		break;
 	}
 	}
