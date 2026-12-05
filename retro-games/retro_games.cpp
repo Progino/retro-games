@@ -1445,7 +1445,7 @@ void ticTacToe() {
 void soduGrid(int grid[9][9]) {
 	char letters[9]{ 'A','B','C','D','E','F','G','H','I' };
 
-	cout << "     1   2   3   4   5   6   7   8   9  " << endl;
+	cout << "    1   2   3   4   5   6   7   8   9  " << endl;
 	cout << "   |----------+-----------+-----------|" << endl;
 	for (int i = 0; i < 9;i++) {
 		cout << " " << letters[i] << " |";
@@ -1579,6 +1579,118 @@ void soduDelete(int grid[9][9],int difficulty) {
 	}
 }
 
+void soduPlay(int grid[9][9]) {
+	char letters[9]{ 'A','B','C','D','E','F','G','H','I' };
+	char cellC;
+	int cell;
+	int cellI;
+	while (true) {
+		while (true) {
+			cout << "select the first cell(letter)" << endl;
+
+			string letterInput;
+			cin >> letterInput;
+			cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+			if (letterInput.length() != 1) {
+				cout << "Insert a valid coordinate" << endl;
+				continue;
+			}
+			cellC = letterInput[0];
+			cellC = toupper(cellC);
+			if (cellC != 'A' && cellC != 'B' && cellC != 'C' && cellC != 'D' && cellC != 'E' && cellC != 'F' && cellC != 'G' && cellC != 'H' && cellC != 'I') {
+				cout << "Insert a valid coordinate" << endl;
+				continue;
+			}
+			for (int i = 0;i < 9;i++) {
+				if (cellC == letters[i]) {
+					cell = i; 
+					break;
+				}
+			}
+
+			break;
+		}
+		cout << "select the first cell(number)" << endl;
+		cellI = inputControl(1, 9);
+		cellI--;
+		if (grid[cell][cellI] != 0) {
+			cout << "Cell already discovered" << endl;
+			continue;
+		}
+		break;
+	}
+
+	cout << "Insert the value: " << endl;
+	grid[cell][cellI] = inputControl(1, 9);
+	return;
+}
+
+bool soduWin(int grid[9][9]) {
+
+	for (int i = 0; i < 9; i++) {
+		for (int j = 0;j < 9;j++) {
+			if (grid[i][j] == 0) {
+				return false;
+			}
+		}
+	}
+
+	int row[9];
+	for (int i = 0;i < 9;i++) {
+		for (int j = 0;j < 9;j++) {
+			for (int p = 0;p < j;p++) {
+				if (grid[i][j] == row[p]) {
+					return false;
+				}
+			}
+			row[j] = grid[i][j];
+		}
+	}
+
+	int col[9];
+	for (int j = 0;j < 9;j++) {
+		for (int i = 0;i < 9;i++) {
+			for (int p = 0;p < i;p++) {
+				if (grid[i][j] == col[p]) {
+					return false;
+				}
+			}
+			col[i] = grid[i][j];
+		}
+	}
+
+	int box[9][9] = { 0 };
+	for (int i = 0;i < 9;i++) {
+		for (int j = 0;j < 9;j++) {
+			int b;
+			if (i < 3 && j < 3) b = 0;
+			else if (i < 3 && j < 6 && j >= 3) b = 1;
+			else if (i < 3 && j < 9 && j >= 6) b = 2;
+			else if (i < 6 && i >= 3 && j < 3) b = 3;
+			else if (i < 6 && i >= 3 && j < 6 && j >= 3) b = 4;
+			else if (i < 6 && i >= 3 && j < 9 && j >= 6) b = 5;
+			else if (i < 9 && i >= 6 && j < 3) b = 6;
+			else if (i < 9 && i >= 6 && j < 6 && j >= 3) b = 7;
+			else if (i < 9 && i >= 6 && j < 9 && j >= 6) b = 8;
+
+			for (int p = 0; p < 9; p++) {
+				if (box[b][p] == grid[i][j]) {
+					return false;
+				}
+			}
+
+			for (int p = 0; p < 9; p++) {
+				if (box[b][p] == 0) {
+					box[b][p] = grid[i][j];
+					break;
+				}
+			}
+		}
+	}
+	return true;
+}
+
 void sudoku() {
 	cout << "-----------------" << endl;
 	cout << "      SUDOKU     " << endl;
@@ -1590,21 +1702,46 @@ void sudoku() {
 	int grid[9][9];
 	soduGenerate(grid);
 	int difficult;
+	bool win = false;
 	cin >> difficult;
 	switch (difficult) {
 	case 1: {
 		soduDelete(grid, 1);
+		system("cls");
 		soduGrid(grid);
+		while (!win) {
+			soduPlay(grid);
+			system("cls");
+			soduGrid(grid);
+			win = soduWin(grid);
+		}
+		cout << "You win" << endl;
 		break;
 	}
 	case 2: {
-		soduDelete(grid, 2);
+		soduDelete(grid, 1);
+		system("cls");
 		soduGrid(grid);
+		while (!win) {
+			soduPlay(grid);
+			system("cls");
+			soduGrid(grid);
+			win = soduWin(grid);
+		}
+		cout << "You win" << endl;
 		break;
 	}
 	case 3: {
-		soduDelete(grid, 3);
+		soduDelete(grid, 1);
+		system("cls");
 		soduGrid(grid);
+		while (!win) {
+			soduPlay(grid);
+			system("cls");
+			soduGrid(grid);
+			win = soduWin(grid);
+		}
+		cout << "You win" << endl;
 		break;
 	}
 	}
