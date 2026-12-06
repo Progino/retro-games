@@ -15,7 +15,7 @@ For choosing the cell there is a system where you have to use the numbers from 1
 To choose the cell you use the same system as minesweeper.
 You can choose between 3 difficulties and you also have 3 hints to help you out.
 
-###How to play
+### How to play
 Download the zip, extract everything in the same folder, then open the .exe file and you are ready to go.
 
 
