@@ -16,6 +16,7 @@ using namespace std::chrono;
 const string FILENAME = "minesweeper.txt";
 const string TICONE = "ticTacToeOne.txt";
 const string TICTWO = "ticTacToeTwo.txt";
+const string SUDOKU = "sudoku.txt";
 
 int inputControl(int min, int max) {
 	int input;
@@ -1442,6 +1443,47 @@ void ticTacToe() {
 	}
 }
 
+void saveSodu(int grid[9][9],bool stay[9][9]) {
+	ofstream file(SUDOKU);
+	if (!file.is_open()) {
+		cout << "Unable to save the file" << endl;
+		return;
+	}
+
+	for (int i = 0;i < 9;i++) {
+		for (int j = 0; j < 9;j++) {
+			file << grid[i][j] << ";" << stay[i][j] << ";";
+		}
+	}
+	file << endl;
+	file.close();
+}
+
+bool loadSodu(int grid[9][9],bool stay[9][9]) {
+	ifstream file(SUDOKU);
+	if (!file.is_open() || file.peek() == ifstream::traits_type::eof()) {
+		cout << "Unable to open the file" << endl;
+		return false;
+	}
+
+	string line;
+	if (getline(file, line)) {
+		stringstream ss(line);
+		string value;
+		string color;
+		for (int i = 0; i < 9;i++) {
+			for (int j = 0;j < 9;j++) {
+				getline(ss, value, ';');
+				grid[i][j] = stoi(value);
+				getline(ss, color, ';');
+				stay[i][j] = (bool)stoi(color);
+			}
+		}
+	}
+	file.close();
+	return true;
+}
+
 void soduInstructions() {
 	system("cls");
 	char letters[9]{ 'A','B','C','D','E','F','G','H','I' };
@@ -1464,7 +1506,6 @@ void soduInstructions() {
 	}
 
 	cout << endl << "(press enter to continue)" << endl;
-	cin.ignore(numeric_limits<streamsize>::max(), '\n');
 	cin.get();
 	system("cls");
 	return;
@@ -1769,38 +1810,91 @@ bool soduWin(int grid[9][9]) {
 	}
 	return true;
 }
-//add instructions
+
 void sudoku() {
 	cout << "-----------------" << endl;
 	cout << "      SUDOKU     " << endl;
 	cout << "-----------------" << endl;
-	cout << "1. Easy          " << endl;
-	cout << "2. Medium        " << endl;
-	cout << "3. Hard          " << endl;
+	cout << "1. New game" << endl;
+	cout << "2. Load game" << endl;
+	int option = inputControl(1, 2);
 
 	int grid[9][9];
 	bool stay[9][9] = { false };
-	soduGenerate(grid);
-	int difficult;
+	int difficulty = 0;
 	bool win = false;
-	cin >> difficult;
-	soduInstructions();
-	switch (difficult) {
-	case 1: {
-		soduDelete(grid,stay, 1);
-		system("cls");
-		soduGrid(grid,stay);
-		while (!win) {
-			soduPlay(grid,stay);
-			system("cls");
-			soduGrid(grid,stay);
-			win = soduWin(grid);
+	
+	if (option == 2) {
+		bool open = loadSodu(grid, stay);
+		if (open == false) {
+			cout << "No game saved" << endl;
+			cout << "(press enter to continue)" << endl;
+			cin.get();
+			option = 1;
 		}
-		cout << "YOU WIN!!!" << endl;
-		break;
 	}
-	case 2: {
-		soduDelete(grid, stay, 2);
+
+	if (option == 1) {
+		system("cls");
+		cout << "-----------------" << endl;
+		cout << "      SUDOKU     " << endl;
+		cout << "-----------------" << endl;
+		cout << "1. Easy          " << endl;
+		cout << "2. Medium        " << endl;
+		cout << "3. Hard          " << endl;
+		difficulty = inputControl(1, 3);
+		soduGenerate(grid);
+		soduInstructions();
+
+		switch (difficulty) {
+		case 1: {
+			soduDelete(grid, stay, 1);
+			system("cls");
+			soduGrid(grid, stay);
+			while (!win) {
+				soduPlay(grid, stay);
+				system("cls");
+				soduGrid(grid, stay);
+				win = soduWin(grid);
+				saveSodu(grid, stay);
+			}
+			cout << "YOU WIN!!!" << endl;
+			ofstream(SUDOKU, ios::trunc).close();
+			break;
+		}
+		case 2: {
+			soduDelete(grid, stay, 2);
+			system("cls");
+			soduGrid(grid, stay);
+			while (!win) {
+				soduPlay(grid, stay);
+				system("cls");
+				soduGrid(grid, stay);
+				win = soduWin(grid);
+				saveSodu(grid, stay);
+			}
+			cout << "YOU WIN!!!" << endl;
+			ofstream(SUDOKU, ios::trunc).close();
+			break;
+		}
+		case 3: {
+			soduDelete(grid, stay, 3);
+			system("cls");
+			soduGrid(grid, stay);
+			while (!win) {
+				soduPlay(grid, stay);
+				system("cls");
+				soduGrid(grid, stay);
+				win = soduWin(grid);
+				saveSodu(grid, stay);
+			}
+			cout << "YOU WIN!!!" << endl;
+			ofstream(SUDOKU, ios::trunc).close();
+			break;
+		}
+		}
+	}
+	else if (option == 2) {
 		system("cls");
 		soduGrid(grid, stay);
 		while (!win) {
@@ -1808,24 +1902,12 @@ void sudoku() {
 			system("cls");
 			soduGrid(grid, stay);
 			win = soduWin(grid);
+			saveSodu(grid, stay);
 		}
 		cout << "YOU WIN!!!" << endl;
-		break;
+		ofstream(SUDOKU, ios::trunc).close();
 	}
-	case 3: {
-		soduDelete(grid, stay, 3);
-		system("cls");
-		soduGrid(grid, stay);
-		while (!win) {
-			soduPlay(grid, stay);
-			system("cls");
-			soduGrid(grid, stay);
-			win = soduWin(grid);
-		}
-		cout << "YOU WIN!!!" << endl;
-		break;
-	}
-	}
+	return;
 }
 
 int main() {
