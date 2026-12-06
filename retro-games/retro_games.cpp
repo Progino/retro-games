@@ -30,7 +30,7 @@ int inputControl(int min, int max) {
 		}
 		else if (input < min || input > max) {
 			cin.ignore(numeric_limits<streamsize>::max(), '\n');
-			cout << "Insert a valis action" << endl;
+			cout << "Insert a valid action" << endl;
 			continue;
 		}
 		else {
@@ -706,7 +706,7 @@ void saveTicTwo(string p1,string p2,char g[3][3],int p) {
 bool loadTicOne(char g[3][3],int &p) {
 	ifstream file(TICONE);
 	if (!file.is_open() || file.peek() == ifstream::traits_type::eof()) {
-		cout << "Unable to save the file" << endl;
+		cout << "Unable to load the file" << endl;
 		return false;
 	}
 
@@ -737,7 +737,7 @@ bool loadTicOne(char g[3][3],int &p) {
 bool loadTicTwo(string &p1,string &p2,char g[3][3],int &p) {
 	ifstream file(TICTWO);
 	if (!file.is_open() || file.peek() == ifstream::traits_type::eof()) {
-		cout << "Unable to save the file" << endl;
+		cout << "Unable to load the file" << endl;
 		return false;
 	}
 
@@ -802,7 +802,7 @@ void instructions() {
 	cout << "   INSTRUCTIONS   " << endl;
 	cout << "-----------------" << endl << endl;
 	cout << "To select a cell" << endl;
-	cout << "inesrt a number from 1-9" << endl;
+	cout << "inesert a number from 1-9" << endl;
 	cout << "Using this system" << endl<<endl;
 	cout << "-----------------" << endl;
 	cout << "  1  |  2  |  3  " << endl;
@@ -1236,7 +1236,8 @@ void ticTacToe() {
 	cout << "-----------------" << endl;
 	cout << "1. One player    " << endl;
 	cout << "2. Two players   " << endl;
-	int mode = inputControl(1, 2);
+	cout << "3. exit" << endl;
+	int mode = inputControl(1, 3);
 	switch (mode) {
 	case 1: {
 		system("cls");
@@ -1345,8 +1346,12 @@ void ticTacToe() {
 		system("cls");
 		cout << "1. New game" << endl;
 		cout << "2. Load game" << endl;
+		cout << "3. exit" << endl;
 		int load = inputControl(1, 2);
-		if (load == 1) {
+		if (load == 3) {
+			return;
+		}
+		else if (load == 1) {
 			system("cls");
 			string player1;
 			string player2;
@@ -1440,10 +1445,13 @@ void ticTacToe() {
 			return;
 		}
 	}
+	case 3: {
+		return;
+	}
 	}
 }
 
-void saveSodu(int grid[9][9],bool stay[9][9]) {
+void saveSodu(int grid[9][9],int complete[9][9], bool stay[9][9],int hints) {
 	ofstream file(SUDOKU);
 	if (!file.is_open()) {
 		cout << "Unable to save the file" << endl;
@@ -1456,10 +1464,18 @@ void saveSodu(int grid[9][9],bool stay[9][9]) {
 		}
 	}
 	file << endl;
+	for (int i = 0;i < 9;i++) {
+		for (int j = 0;j < 9;j++) {
+			file << complete[i][j]<<";";
+		}
+	}
+	file << endl;
+	file << hints<<";";
+	file << endl;
 	file.close();
 }
 
-bool loadSodu(int grid[9][9],bool stay[9][9]) {
+bool loadSodu(int grid[9][9],int complete[9][9],bool stay[9][9],int &hints) {
 	ifstream file(SUDOKU);
 	if (!file.is_open() || file.peek() == ifstream::traits_type::eof()) {
 		cout << "Unable to open the file" << endl;
@@ -1479,6 +1495,25 @@ bool loadSodu(int grid[9][9],bool stay[9][9]) {
 				stay[i][j] = (bool)stoi(color);
 			}
 		}
+	}
+
+	if(getline(file,line)){
+		stringstream ss(line);
+		string value;
+		for (int i = 0;i < 9;i++) {
+			for (int j = 0;j < 9;j++) {
+				getline(ss, value, ';');
+				complete[i][j] = stoi(value);
+			}
+		}
+	
+	}
+
+	if (getline(file, line)) {
+		stringstream ss(line);
+		string hint;
+		getline(ss, hint, ';');
+		hints = stoi(hint);
 	}
 	file.close();
 	return true;
@@ -1546,7 +1581,7 @@ void soduGrid(int grid[9][9],bool stay[9][9]) {
 	}
 }
 
-void soduGenerate(int grid[9][9]) {
+void soduGenerate(int grid[9][9], int complete[9][9]) {
 	int row[9][9] = { 0 };
 	int column[9][9] = { 0 };
 	int box[9][9] = { 0 };
@@ -1616,6 +1651,11 @@ void soduGenerate(int grid[9][9]) {
 			}
 		}
 	}
+	for (int i = 0;i < 9;i++) {
+		for (int j = 0;j < 9;j++) {
+			complete[i][j] = grid[i][j];
+		}
+	}
 }
 
 void soduDelete(int grid[9][9],bool stay[9][9], int difficulty) {
@@ -1660,7 +1700,7 @@ void soduDelete(int grid[9][9],bool stay[9][9], int difficulty) {
 	}
 }
 
-void soduPlay(int grid[9][9],bool stay[9][9]) {
+void soduPlay(int grid[9][9],int complete[9][9],bool stay[9][9],int &hints) {
 	char letters[9]{ 'A','B','C','D','E','F','G','H','I' };
 	char cellC;
 	int cell;
@@ -1669,7 +1709,16 @@ void soduPlay(int grid[9][9],bool stay[9][9]) {
 	while (true) {
 		cout << "1. add number" << endl;
 		cout << "2. delete number" << endl;
-		option = inputControl(1, 2);
+		cout << "3. hint" << endl;
+		option = inputControl(1, 3);
+		
+		if(option == 3){
+			if (hints <= 0) {
+				cout << "You have finished your hints" << endl;
+				continue;
+			}
+		}
+
 		if (option == 2) {
 			bool first = true;
 			for (int i = 0;i < 9;i++) {
@@ -1731,6 +1780,18 @@ void soduPlay(int grid[9][9],bool stay[9][9]) {
 			if (grid[cell][cellI] == 0) {
 				cout << "Can't delete this cell" << endl;
 				continue;
+			}
+		}
+		else if (option == 3) {
+			if (grid[cell][cellI] != 0) {
+				cout << "You already discovered that cell" << endl;
+				continue;
+			}
+			else {
+				grid[cell][cellI] = complete[cell][cellI];
+				stay[cell][cellI] = true;
+				hints--;
+				break;
 			}
 		}
 		break;
@@ -1817,15 +1878,21 @@ void sudoku() {
 	cout << "-----------------" << endl;
 	cout << "1. New game" << endl;
 	cout << "2. Load game" << endl;
-	int option = inputControl(1, 2);
+	cout << "3. exit" << endl;
+	int option = inputControl(1, 3);
 
+	if (option == 3) {
+		return;
+	}
 	int grid[9][9];
+	int complete[9][9];
 	bool stay[9][9] = { false };
 	int difficulty = 0;
 	bool win = false;
+	int hints = 3;
 	
 	if (option == 2) {
-		bool open = loadSodu(grid, stay);
+		bool open = loadSodu(grid,complete, stay,hints);
 		if (open == false) {
 			cout << "No game saved" << endl;
 			cout << "(press enter to continue)" << endl;
@@ -1843,7 +1910,7 @@ void sudoku() {
 		cout << "2. Medium        " << endl;
 		cout << "3. Hard          " << endl;
 		difficulty = inputControl(1, 3);
-		soduGenerate(grid);
+		soduGenerate(grid,complete);
 		soduInstructions();
 
 		switch (difficulty) {
@@ -1851,45 +1918,57 @@ void sudoku() {
 			soduDelete(grid, stay, 1);
 			system("cls");
 			soduGrid(grid, stay);
+			cout <<endl<< "Hints: " << hints <<endl<< endl;
 			while (!win) {
-				soduPlay(grid, stay);
+				soduPlay(grid,complete, stay,hints);
 				system("cls");
 				soduGrid(grid, stay);
+				cout << "Hints: " << hints << endl;
 				win = soduWin(grid);
-				saveSodu(grid, stay);
+				saveSodu(grid,complete, stay,hints);
 			}
 			cout << "YOU WIN!!!" << endl;
 			ofstream(SUDOKU, ios::trunc).close();
+			cout << endl<<"(Press enter to exit)"<<endl;
+			cin.get();
 			break;
 		}
 		case 2: {
 			soduDelete(grid, stay, 2);
 			system("cls");
 			soduGrid(grid, stay);
+			cout <<endl<< "Hints: " << hints <<endl<< endl;
 			while (!win) {
-				soduPlay(grid, stay);
+				soduPlay(grid,complete, stay,hints);
 				system("cls");
 				soduGrid(grid, stay);
+				cout << "Hints: " << hints << endl;
 				win = soduWin(grid);
-				saveSodu(grid, stay);
+				saveSodu(grid,complete, stay,hints);
 			}
 			cout << "YOU WIN!!!" << endl;
 			ofstream(SUDOKU, ios::trunc).close();
+			cout << endl << "(Press enter to exit)" << endl;
+			cin.get();
 			break;
 		}
 		case 3: {
 			soduDelete(grid, stay, 3);
 			system("cls");
 			soduGrid(grid, stay);
+			cout <<endl<< "Hints: " << hints <<endl<< endl;
 			while (!win) {
-				soduPlay(grid, stay);
+				soduPlay(grid,complete, stay,hints);
 				system("cls");
 				soduGrid(grid, stay);
+				cout << "Hints: " << hints << endl;
 				win = soduWin(grid);
-				saveSodu(grid, stay);
+				saveSodu(grid,complete, stay,hints);
 			}
 			cout << "YOU WIN!!!" << endl;
 			ofstream(SUDOKU, ios::trunc).close();
+			cout << endl << "(Press enter to exit)" << endl;
+			cin.get();
 			break;
 		}
 		}
@@ -1897,52 +1976,59 @@ void sudoku() {
 	else if (option == 2) {
 		system("cls");
 		soduGrid(grid, stay);
+		cout <<endl<< "Hints: " << hints<<endl << endl;
 		while (!win) {
-			soduPlay(grid, stay);
+			soduPlay(grid,complete, stay,hints);
 			system("cls");
 			soduGrid(grid, stay);
+			cout << "Hints: " << hints << endl;
 			win = soduWin(grid);
-			saveSodu(grid, stay);
+			saveSodu(grid,complete, stay,hints);
 		}
 		cout << "YOU WIN!!!" << endl;
 		ofstream(SUDOKU, ios::trunc).close();
+		cout << endl << "(Press enter to exit)" << endl;
+		cin.get();
 	}
 	return;
 }
 
 int main() {
 	srand(time(0));
-	cout << "-----------------" << endl;
-	cout << "   RETRO GAMES   " << endl;
-	cout << "-----------------" << endl;
-	cout << "1. minesweeper" << endl;
-	cout << "2. tic tac toe" << endl;
-	cout << "3. sudoku     " << endl;
-	cout << "4. exit       " << endl;
-	int game = inputControl(1, 4);
-	switch(game) {
-	case 1: {
-		system("cls");
-		minesweeper();
-		break;
-	}
-	case 2: {
-		system("cls");
-		ticTacToe();
-		break;
-	}
-	case 3: {
-		system("cls");
-		sudoku();
-		break;
-	}
-	case 4: {
-		system("cls");
-		cout << "Thanks for playing!" << endl;
-		cout << "(press enter to exit)" << endl;
-		cin.get();
-		break;
-	}
+	bool end = false;
+	while (!end) {
+		cout << "-----------------" << endl;
+		cout << "   RETRO GAMES   " << endl;
+		cout << "-----------------" << endl;
+		cout << "1. minesweeper" << endl;
+		cout << "2. tic tac toe" << endl;
+		cout << "3. sudoku     " << endl;
+		cout << "4. exit       " << endl;
+		int game = inputControl(1, 4);
+		switch (game) {
+		case 1: {
+			system("cls");
+			minesweeper();
+			break;
+		}
+		case 2: {
+			system("cls");
+			ticTacToe();
+			break;
+		}
+		case 3: {
+			system("cls");
+			sudoku();
+			break;
+		}
+		case 4: {
+			cout <<endl <<  "Thanks for playing!" << endl;
+			cout << "(press enter to exit)" << endl;
+			cin.get();
+			end = true;
+			break;
+		}
+		}
 	}
 	return 0;
 }
