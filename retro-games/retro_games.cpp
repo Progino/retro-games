@@ -1442,6 +1442,34 @@ void ticTacToe() {
 	}
 }
 
+void soduInstructions() {
+	system("cls");
+	char letters[9]{ 'A','B','C','D','E','F','G','H','I' };
+	cout << "------------------" << endl;
+	cout << "   INSTRUCTIONS   " << endl;
+	cout << "------------------" << endl;
+	cout << endl << "To choose a cell " << endl;
+	cout << "Insert the coordinates" << endl;
+	cout << "e.g.( A  4)." << endl << endl;
+	int pos = 0;
+	cout << "    1   2   3   4   5   6   7   8   9  " << endl;
+	cout << "   |----------+-----------+-----------|" << endl;
+	for (int i = 0;i < 3;i++) {
+		for (int j = 0;j < 3;j++) {
+			cout <<" "<< letters[pos];
+			cout << " |.   .   . | .   .   . | .   .   . |" << endl;
+			pos++;
+		}
+		cout << "   |----------+-----------+-----------|" << endl;
+	}
+
+	cout << endl << "(press enter to continue)" << endl;
+	cin.ignore(numeric_limits<streamsize>::max(), '\n');
+	cin.get();
+	system("cls");
+	return;
+}
+
 void soduGrid(int grid[9][9],bool stay[9][9]) {
 	char letters[9]{ 'A','B','C','D','E','F','G','H','I' };
 
@@ -1756,6 +1784,7 @@ void sudoku() {
 	int difficult;
 	bool win = false;
 	cin >> difficult;
+	soduInstructions();
 	switch (difficult) {
 	case 1: {
 		soduDelete(grid,stay, 1);
