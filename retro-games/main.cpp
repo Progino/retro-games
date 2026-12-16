@@ -3,6 +3,8 @@
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
+#include <vector>
+#include <string>
 
 using namespace std;
 
@@ -10,18 +12,11 @@ int main() {
 	srand(time(0));
 	bool end = false;
 	while (!end) {
-		system("cls");
-		cout << "-----------------" << endl;
-		cout << "   RETRO GAMES   " << endl;
-		cout << "-----------------" << endl;
-		cout << "1. minesweeper" << endl;
-		cout << "2. tic tac toe" << endl;
-		cout << "3. sudoku     " << endl;
-		cout << "4. exit       " << endl;
-		int game = inputControl(1, 4);
+		vector <string> s = { "Minesweeper", "Tic tac toe", "Sudoku", "Exit" };
+		int game = menu(s,"RETRO GAMES");
 		switch (game) {
 		case 1: {
-			system("cls");
+			system("cls"); 
 			minesweeper();
 			break;
 		}

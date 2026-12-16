@@ -7,6 +7,7 @@
 #include <cstdlib>
 #include <limits>
 #include <cctype>
+#include <vector>
 
 using namespace std;
 using namespace std::chrono;
@@ -427,20 +428,19 @@ void minesweeper() {
 	int hardMines = 25;
 	int mines = easyMines;
 	int time = 0;
+	string message = "";
 
 	while (true) {
-		cout << endl << "      MINESWEEPER" << endl;
-		cout << "------------------------" << endl;
-		cout << "1. New game" << endl << "2. Load game" << endl << "3. Exit" << endl;
-		int loadOption = inputControl(1, 3);
+		vector <string> s = { "New game","Load game","Exit" };
+		int loadOption = menu(s, "MINESWEEPER",message);
+		message = "";
 		if (loadOption == 1) {
 			system("cls");
 		}
 		if (loadOption == 2) {
-			system("cls");
 			time = loadTime();
 			if (time == 0) {
-				cout << "No game saved" << endl;
+				message = "No game saved";
 				continue;
 			}
 			loadLogicGrid(logicGrid);
@@ -465,11 +465,8 @@ void minesweeper() {
 		}
 
 		while (firstMove) {
-			cout << "Select the difficulty: " << endl;
-			cout << "1. Easy(5 mines)" << endl;
-			cout << "2. Medium(15 mines)" << endl;
-			cout << "3. Hard(25 mines)" << endl;
-			int difficulty = inputControl(1, 3);
+			vector <string> d = { "Easy(5 mines)","Medium(15 mines)","Hard(25 mines)"};
+			int difficulty = menu(d,"DIFFICULTY");
 			switch (difficulty) {
 			case 1:
 				mines = easyMines;
