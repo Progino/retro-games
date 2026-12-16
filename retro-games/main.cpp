@@ -12,7 +12,7 @@ int main() {
 	srand(time(0));
 	bool end = false;
 	while (!end) {
-		vector <string> s = { "Minesweeper", "Tic tac toe", "Sudoku", "Exit" };
+		vector <string> s = { "Minesweeper", "Tic tac toe", "Sudoku","Battleship", "Exit"};
 		int game = menu(s,"RETRO GAMES");
 		switch (game) {
 		case 1: {
@@ -31,6 +31,11 @@ int main() {
 			break;
 		}
 		case 4: {
+			system("cls");
+			battleship();
+			break;
+		}
+		case 5: {
 			cout <<endl <<  "Thanks for playing!" << endl;
 			cout << "(press enter to exit)" << endl;
 			cin.get();

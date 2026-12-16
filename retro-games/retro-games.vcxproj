@@ -140,6 +140,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="battleship.cpp" />
     <ClCompile Include="minesweeper.cpp" />
     <ClCompile Include="programs.cpp" />
     <ClCompile Include="main.cpp" />
