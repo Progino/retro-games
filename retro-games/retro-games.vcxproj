@@ -140,7 +140,17 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="retro_games.cpp" />
+    <ClCompile Include="minesweeper.cpp" />
+    <ClCompile Include="programs.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="sudoku.cpp" />
+    <ClCompile Include="tictactoe.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="minesweeper.h" />
+    <ClInclude Include="programs.h" />
+    <ClInclude Include="sudoku.h" />
+    <ClInclude Include="tictactoe.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
