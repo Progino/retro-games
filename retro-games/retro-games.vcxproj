@@ -147,10 +147,8 @@
     <ClCompile Include="tictactoe.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="minesweeper.h" />
     <ClInclude Include="programs.h" />
-    <ClInclude Include="sudoku.h" />
-    <ClInclude Include="tictactoe.h" />
+    <ClInclude Include="games.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

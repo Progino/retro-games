@@ -35,13 +35,7 @@
     <ClInclude Include="programs.h">
       <Filter>File di intestazione</Filter>
     </ClInclude>
-    <ClInclude Include="minesweeper.h">
-      <Filter>File di intestazione</Filter>
-    </ClInclude>
-    <ClInclude Include="tictactoe.h">
-      <Filter>File di intestazione</Filter>
-    </ClInclude>
-    <ClInclude Include="sudoku.h">
+    <ClInclude Include="games.h">
       <Filter>File di intestazione</Filter>
     </ClInclude>
   </ItemGroup>
