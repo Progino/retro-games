@@ -5,6 +5,7 @@
 #include <sstream>
 #include <cstdlib>
 #include <string>
+#include <vector>
 using namespace std;
 
 const string TICONE = "ticTacToeOne.txt";
@@ -48,7 +49,6 @@ void saveTicTwo(string p1, string p2, char g[3][3], int p) {
 bool loadTicOne(char g[3][3], int& p) {
 	ifstream file(TICONE);
 	if (!file.is_open() || file.peek() == ifstream::traits_type::eof()) {
-		cout << "Unable to load the file" << endl;
 		return false;
 	}
 
@@ -79,7 +79,6 @@ bool loadTicOne(char g[3][3], int& p) {
 bool loadTicTwo(string& p1, string& p2, char g[3][3], int& p) {
 	ifstream file(TICTWO);
 	if (!file.is_open() || file.peek() == ifstream::traits_type::eof()) {
-		cout << "Unable to load the file" << endl;
 		return false;
 	}
 
@@ -573,19 +572,32 @@ void ticTacToe() {
 			grid[j][i] = '?';
 		}
 	}
-	cout << "-----------------" << endl;
-	cout << "   TIC TAC TOE   " << endl;
-	cout << "-----------------" << endl;
-	cout << "1. One player    " << endl;
-	cout << "2. Two players   " << endl;
-	cout << "3. exit" << endl;
-	int mode = inputControl(1, 3);
+	vector <string> s = { "One player","Two player","Exit" };
+	int mode = menu(s, "TIC TAC TOE");
+	vector <string> l = { "New game","Load game","Exit"};
+	string message = "";
 	switch (mode) {
 	case 1: {
 		system("cls");
-		cout << "1. New game" << endl;
-		cout << "2. Load game" << endl;
-		int load = inputControl(1, 2);
+		int load = 0;
+		while (true) {
+			load = menu(l, "ONE PLAYER", message);
+			message = "";
+
+			if (load == 3) {
+				system("cls");
+				return;
+			}
+
+			if (load == 2) {
+				int p;
+				if (!loadTicOne(grid, p)) {
+					message = "No game saved";
+					continue;
+				}
+			}
+			break;
+		}
 		if (load == 1) {
 			bool won = false;
 			bool full = false;
@@ -636,12 +648,6 @@ void ticTacToe() {
 			bool won = false;
 			bool full = false;
 			int player = 1;
-			if (!loadTicOne(grid, player)) {
-				cout << "(press enter to exit)" << endl;
-				cin.get();
-				system("cls");
-				return;
-			}
 			while (!full) {
 				ticGrid(grid);
 				ticGameBot(grid, player);
@@ -686,14 +692,27 @@ void ticTacToe() {
 	}
 	case 2: {
 		system("cls");
-		cout << "1. New game" << endl;
-		cout << "2. Load game" << endl;
-		cout << "3. exit" << endl;
-		int load = inputControl(1, 2);
-		if (load == 3) {
-			return;
+		int load = 0;
+		while (true) {
+			load = menu(l, "TWO PLAYER", message);
+			message = "";
+
+			if (load == 3) {
+				return;
+			}
+
+			if (load == 2) {
+				string p1;
+				string p2;
+				int p;
+				if (!loadTicTwo(p1,p2,grid, p)) {
+					message = "No game saved";
+					continue;
+				}
+			}
+			break;
 		}
-		else if (load == 1) {
+		if (load == 1) {
 			system("cls");
 			string player1;
 			string player2;
@@ -746,12 +765,7 @@ void ticTacToe() {
 			bool won = false;
 			bool full = false;
 			int player = 1;
-			if (!loadTicTwo(player1, player2, grid, player)) {
-				cout << "(Press enter to exit)" << endl;
-				cin.get();
-				system("cls");
-				return;
-			}
+			loadTicTwo(player1, player2, grid, player);
 			while (!full) {
 				ticGrid(grid);
 				ticGame(grid, player, player1, player2);

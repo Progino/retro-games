@@ -6,6 +6,7 @@
 #include <cstdlib>
 #include <limits>
 #include <cctype>
+#include <vector>
 
 using namespace std;
 
@@ -38,7 +39,6 @@ void saveSodu(int grid[9][9], int complete[9][9], bool stay[9][9], int hints) {
 bool loadSodu(int grid[9][9], int complete[9][9], bool stay[9][9], int& hints) {
 	ifstream file(SUDOKU);
 	if (!file.is_open() || file.peek() == ifstream::traits_type::eof()) {
-		cout << "Unable to open the file" << endl;
 		return false;
 	}
 
@@ -433,17 +433,9 @@ bool soduWin(int grid[9][9]) {
 }
 
 void sudoku() {
-	cout << "-----------------" << endl;
-	cout << "      SUDOKU     " << endl;
-	cout << "-----------------" << endl;
-	cout << "1. New game" << endl;
-	cout << "2. Load game" << endl;
-	cout << "3. exit" << endl;
-	int option = inputControl(1, 3);
-
-	if (option == 3) {
-		return;
-	}
+	vector <string> s = { "New game","Load game","Exit" };
+	string message = "";
+	int option = 0;
 	int grid[9][9];
 	int complete[9][9];
 	bool stay[9][9] = { false };
@@ -451,25 +443,27 @@ void sudoku() {
 	bool win = false;
 	int hints = 3;
 
-	if (option == 2) {
-		bool open = loadSodu(grid, complete, stay, hints);
-		if (open == false) {
-			cout << "No game saved" << endl;
-			cout << "(press enter to continue)" << endl;
-			cin.get();
-			option = 1;
-		}
-	}
+	while (true) {
+		option = menu(s, "SUDOKU", message);
+		message = "";
 
+		if (option == 3) {
+			return;
+		}
+
+		if (option == 2) {
+			bool open = loadSodu(grid, complete, stay, hints);
+			if (open == false) {
+				message = "No game saved";
+				continue;
+			}
+		}
+		break;
+	}
 	if (option == 1) {
 		system("cls");
-		cout << "-----------------" << endl;
-		cout << "      SUDOKU     " << endl;
-		cout << "-----------------" << endl;
-		cout << "1. Easy          " << endl;
-		cout << "2. Medium        " << endl;
-		cout << "3. Hard          " << endl;
-		difficulty = inputControl(1, 3);
+		vector <string> e = { "Easy","Medium","Hard" };
+		difficulty = menu(e, "SUDOKU");
 		soduGenerate(grid, complete);
 		soduInstructions();
 
