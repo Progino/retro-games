@@ -29,6 +29,7 @@ void printGrid(int grid[10][10]) {
 	cout << "   +------------------------------" << endl;
 	char letters[10]{ 'A','B','C','D','E','F','G','H','I','J'};
 	int l = 0;
+	// 2 <, 3 >, 4 ^, 5 v, 6 =, 7 |
 	for (int i = 0;i < 10;i++) {
 		cout << " " << letters[l] << " |";
 		for (int j = 0;j < 10;j++) {
@@ -36,10 +37,25 @@ void printGrid(int grid[10][10]) {
 				cout << " . ";
 			}
 			else if (grid[j][i] == 1) {
-				cout << " w ";
+				cout << " X ";
 			}
 			else if (grid[j][i] == 2) {
-				cout << " X ";
+				cout << " < ";
+			}
+			else if (grid[j][i] == 3) {
+				cout << " > ";
+			}
+			else if (grid[j][i] == 4) {
+				cout << " ^ ";
+			}
+			else if (grid[j][i] == 5) {
+				cout << " v ";
+			}
+			else if (grid[j][i] == 6) {
+				cout << " = ";
+			}
+			else if (grid[j][i] == 7) {
+				cout << " | ";
 			}
 		}
 		cout << endl;
@@ -49,7 +65,6 @@ void printGrid(int grid[10][10]) {
 
 void positionShipsPlayer(int grid[10][10]) {
 	//ship <=> <=> <==> <===>
-	system("cls");
 	int ship = 1;
 	int x = 0;
 	int y = 0;
@@ -71,10 +86,79 @@ void positionShipsPlayer(int grid[10][10]) {
 			first = false;
 		}
 
+		if (ship == 2 && first) {
+			x = 1;
+			y = 0;
+			bool exit = false;
+			for (int i = 0;i < 10;i++) {
+				for (int j = 0;j < 9;j++) {
+					if (grid[x][y] != 0 || grid[x - 1][y] != 0 || grid[x + 1][y] != 0) {
+						x++;
+					}
+					else {
+						exit = true;
+						break;
+					}
+				}
+				if (exit) {
+					break;
+				}
+				y++;
+				x = 1;
+			}
+			first = false;
+		}
+
+		if (ship == 3 && first) {
+			x = 1;
+			y = 0;
+			bool exit = false;
+			for (int i = 0;i < 10;i++) {
+				for (int j = 0;j < 8;j++) {
+					if (grid[x][y] != 0 || grid[x - 1][y] != 0 || grid[x + 1][y] != 0 || grid[x + 2][y] != 0) {
+						x++;
+					}
+					else {
+						exit = true;
+						break;
+					}
+				}
+				if (exit) {
+					break;
+				}
+				y++;
+				x = 1;
+			}
+			first = false;
+		}
+
+		if (ship == 4 && first) {
+			x = 2;
+			y = 0;
+			bool exit = false;
+			for (int i = 0;i < 10;i++) {
+				for (int j = 0;j < 8;j++) {
+					if (grid[x][y] != 0 || grid[x - 1][y] != 0 || grid[x - 2][y] || grid[x + 1][y] != 0 || grid[x + 2][y] != 0) {
+						x++;
+					}
+					else {
+						exit = true;
+						break;
+					}
+				}
+				if (exit) {
+					break;
+				}
+				y++;
+				x = 1;
+			}
+			first = false;
+		}
+
 		for (int i = 0;i < 10;i++) {
 			cout << " " << letters[l] << " |";
 			for (int j = 0;j < 10;j++) {
-				if (ship == 1 && ship == 2) {
+				if (ship == 1 || ship == 2) {
 					if (j == x - 1 && i == y && orizontal) {
 						cout << " < ";
 					}
@@ -93,6 +177,124 @@ void positionShipsPlayer(int grid[10][10]) {
 					else if (j == x && i == y - 1 && !orizontal) {
 						cout << " ^ ";
 					}
+					else if (grid[j][i] == 2) {
+						cout << " < ";
+					}
+					else if (grid[j][i] == 3) {
+						cout << " > ";
+					}
+					else if (grid[j][i] == 4) {
+						cout << " ^ ";
+					}
+					else if (grid[j][i] == 5) {
+						cout << " v ";
+					}
+					else if (grid[j][i] == 6) {
+						cout << " = ";
+					}
+					else if (grid[j][i] == 7) {
+						cout << " | ";
+					}
+					else {
+						cout << " . ";
+					}
+				}
+				else if (ship == 3) {
+					if (j == x - 1 && i == y && orizontal) {
+						cout << " < ";
+					}
+					else if (j == x && i == y && orizontal) {
+						cout << " = ";
+					}
+					else if (j == x + 1 && i == y && orizontal) {
+						cout << " = ";
+					}
+					else if (j == x + 2 && i == y && orizontal) {
+						cout << " > ";
+					}
+					else if (j == x && i == y + 2 && !orizontal) {
+						cout << " v ";
+					}
+					else if (j == x && i == y && !orizontal) {
+						cout << " | ";
+					}
+					else if (j == x && i == y + 1 && !orizontal) {
+						cout << " | ";
+					}
+					else if (j == x && i == y - 1 && !orizontal) {
+						cout << " ^ ";
+					}
+					else if (grid[j][i] == 2) {
+						cout << " < ";
+					}
+					else if (grid[j][i] == 3) {
+						cout << " > ";
+					}
+					else if (grid[j][i] == 4) {
+						cout << " ^ ";
+					}
+					else if (grid[j][i] == 5) {
+						cout << " v ";
+					}
+					else if (grid[j][i] == 6) {
+						cout << " = ";
+					}
+					else if (grid[j][i] == 7) {
+						cout << " | ";
+					}
+					else {
+						cout << " . ";
+					}
+				}
+				else if (ship == 4) {
+					if (j == x - 2 && i == y && orizontal) {
+						cout << " < ";
+					}
+					else if (j == x && i == y && orizontal) {
+						cout << " = ";
+					}
+					else if (j == x + 1 && i == y && orizontal) {
+						cout << " = ";
+					}
+					else if (j == x - 1 && i == y && orizontal) {
+						cout << " = ";
+					}
+					else if (j == x + 2 && i == y && orizontal) {
+						cout << " > ";
+					}
+					else if (j == x && i == y + 2 && !orizontal) {
+						cout << " v ";
+					}
+					else if (j == x && i == y && !orizontal) {
+						cout << " | ";
+					}
+					else if (j == x && i == y + 1 && !orizontal) {
+						cout << " | ";
+					}
+					else if (j == x && i == y - 1 && !orizontal) {
+						cout << " | ";
+					}
+					else if (j == x && i == y - 2 && !orizontal) {
+						cout << " ^ ";
+					}
+					else if (grid[j][i] == 2) {
+						cout << " < ";
+					}
+					else if (grid[j][i] == 3) {
+						cout << " > ";
+					}
+					else if (grid[j][i] == 4) {
+						cout << " ^ ";
+					}
+					else if (grid[j][i] == 5) {
+						cout << " v ";
+					}
+					else if (grid[j][i] == 6) {
+						cout << " = ";
+					}
+					else if (grid[j][i] == 7) {
+						cout << " | ";
+					}
 					else {
 						cout << " . ";
 					}
@@ -104,11 +306,85 @@ void positionShipsPlayer(int grid[10][10]) {
 		int input = _getch();
 
 		if (input == 13) {
+			if (ship == 1 || ship == 2) {
+				if (orizontal) {
+					if (grid[x][y] != 0 || grid[x - 1][y] != 0 || grid[x + 1][y] != 0) {
+						continue;
+					}
+					grid[x][y] = 6;
+					grid[x - 1][y] = 2;
+					grid[x + 1][y] = 3;
+				}
+				else if (!orizontal) {
+					if (grid[x][y] != 0 || grid[x][y + 1] != 0 || grid[x][y - 1] != 0) {
+						continue;
+					}
+					grid[x][y] = 7;
+					grid[x][y + 1] = 5;
+					grid[x][y - 1] = 4;
+					orizontal = true;
+				}
+			}
+			else if (ship == 3) {
+				if (orizontal) {
+					if (grid[x][y] != 0 || grid[x - 1][y] != 0 || grid[x + 1][y] != 0 || grid[x + 2][y] != 0) {
+						continue;
+					}
+					grid[x][y] = 6;
+					grid[x - 1][y] = 2;
+					grid[x + 1][y] = 6;
+					grid[x + 2][y] = 3;
+				}
+				else if (!orizontal) {
+					if (grid[x][y] != 0 || grid[x][y + 1] != 0 || grid[x][y + 2] != 0 || grid[x][y - 1] != 0) {
+						continue;
+					}
+					grid[x][y] = 7;
+					grid[x][y + 1] = 7;
+					grid[x][y + 2] = 5;
+					grid[x][y - 1] = 4;
+					orizontal = true;
+				}
+			}
+			else if (ship == 4) {
+				if (orizontal) {
+					if (grid[x][y] != 0 || grid[x - 1][y] != 0 || grid[x - 2][y] != 0 || grid[x + 1][y] != 0 || grid[x + 2][y] != 0) {
+						continue;
+					}
+					grid[x][y] = 6;
+					grid[x - 2][y] = 2;
+					grid[x - 1][y] = 6;
+					grid[x + 1][y] = 6;
+					grid[x + 2][y] = 3;
+
+					cout << endl << "Added all ships" << endl;
+					cout << "(Press enter to continue)" << endl;
+					cin.get();
+					system("cls");
+					return;
+				}
+				else if (!orizontal) {
+					if (grid[x][y] != 0 || grid[x][y + 1] != 0 || grid[x][y + 2] != 0 || grid[x][y - 1] != 0 || grid[x][y - 2] != 0) {
+						continue;
+					}
+					grid[x][y] = 7;
+					grid[x][y + 1] = 7;
+					grid[x][y - 1] = 7;
+					grid[x][y + 2] = 5;
+					grid[x][y - 2] = 4;
+
+					cout <<endl << "Added all ships" << endl;
+					cout << "(Press enter to continue)" << endl;
+					cin.get();
+					system("cls");
+					return;
+				}
+			}
 			ship++;
-			//to save in the grid
+			first = true;
 			continue;
 		}
-		if (ship == 1 && ship == 2) {
+		if (ship == 1 || ship == 2) {
 			if (input == 224) {
 				input = _getch();
 				if (input == 75) {
@@ -159,6 +435,108 @@ void positionShipsPlayer(int grid[10][10]) {
 				}
 			}
 		}
+		else if (ship == 3) {
+			if (input == 224) {
+				input = _getch();
+				if (input == 75) {
+					if (x > 1 && orizontal) {
+						x--;
+					}
+					else if (x > 0 && !orizontal) {
+						x--;
+					}
+					continue;
+				}
+				else if (input == 77) {
+					if (x < 7 && orizontal) {
+						x++;
+					}
+					else if (x < 9 && !orizontal) {
+						x++;
+					}
+					continue;
+				}
+				else if (input == 72) {
+					if (y > 0 && orizontal) {
+						y--;
+					}
+					else if (y > 1 && !orizontal) {
+						y--;
+					}
+					continue;
+				}
+				else if (input == 80) {
+					if (y < 9 && orizontal) {
+						y++;
+					}
+					else if (y < 7 && !orizontal) {
+						y++;
+					}
+					continue;
+				}
+			}
+			else if (input == 32) {
+				if (orizontal && y > 0 && y < 8) {
+					orizontal = false;
+					continue;
+				}
+				else if (!orizontal && x > 0 && x < 8) {
+					orizontal = true;
+					continue;
+				}
+			}
+		}
+		else if (ship == 4) {
+			if (input == 224) {
+				input = _getch();
+				if (input == 75) {
+					if (x > 2 && orizontal) {
+						x--;
+					}
+					else if (x > 0 && !orizontal) {
+						x--;
+					}
+					continue;
+				}
+				else if (input == 77) {
+					if (x < 7 && orizontal) {
+						x++;
+					}
+					else if (x < 9 && !orizontal) {
+						x++;
+					}
+					continue;
+				}
+				else if (input == 72) {
+					if (y > 0 && orizontal) {
+						y--;
+					}
+					else if (y > 2 && !orizontal) {
+						y--;
+					}
+					continue;
+				}
+				else if (input == 80) {
+					if (y < 9 && orizontal) {
+						y++;
+					}
+					else if (y < 7 && !orizontal) {
+						y++;
+					}
+					continue;
+				}
+			}
+			else if (input == 32) {
+				if (orizontal && y > 1 && y < 8) {
+					orizontal = false;
+					continue;
+				}
+				else if (!orizontal && x > 1 && x < 8) {
+					orizontal = true;
+					continue;
+				}
+			}
+		}
 	}
 }
 
@@ -167,7 +545,6 @@ void battleship() {
 
 	vector <string> l = { "New game","Load game","Exit" };
 	string message = "";
-	int choice = menu(l, "BATTLESHIP");
 	
 	int grid[10][10];
 	system("cls");
@@ -191,6 +568,7 @@ void battleship() {
 	if (load == 1) {
 		createGrid(grid);
 		positionShipsPlayer(grid);
+		printGrid(grid);
 		
 	}
 	else if (load == 2) {
