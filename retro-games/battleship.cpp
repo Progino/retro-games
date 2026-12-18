@@ -5,6 +5,7 @@
 #include <conio.h>
 #include <sstream>
 #include <fstream>
+#include <cctype>
 using namespace std;
 
 const string BATTLESHIP = "battleship.txt";
@@ -69,6 +70,50 @@ void printGrid(int grid[10][10]) {
 		cout << endl;
 		l++;
 	}
+}
+
+void printDiscovered(int grid[10][10], int discovered[10][10]) {
+	char letters[10]{ 'A','B','C','D','E','F','G','H','I','J' };
+	cout << "     1  2  3  4  5  6  7  8  9  10" << endl;
+	cout << "   +------------------------------" << endl;
+	int l = 0;
+	for (int i = 0;i < 10;i++) {
+		cout << " " << letters[l] << " |";
+		for (int j = 0;j < 10;j++) {
+			if (discovered[j][i] == 1) {
+				if (grid[j][i] == 0) {
+					cout << " X ";
+				}
+				else if (grid[j][i] == 1) {
+					cout << " X ";
+				}
+				else if (grid[j][i] == 2) {
+					cout << "\033[96m" << " < " << "\033[0m";
+				}
+				else if (grid[j][i] == 3) {
+					cout << "\033[96m" << " > " << "\033[0m";
+				}
+				else if (grid[j][i] == 4) {
+					cout << "\033[96m" << " ^ " << "\033[0m";
+				}
+				else if (grid[j][i] == 5) {
+					cout << "\033[96m" << " v " << "\033[0m";
+				}
+				else if (grid[j][i] == 6) {
+					cout << "\033[96m" << " = " << "\033[0m";
+				}
+				else if (grid[j][i] == 7) {
+				cout << "\033[96m" << " | " << "\033[0m";
+				}
+			}
+			else {
+				cout << " . ";
+			}
+		}
+		cout << endl;
+		l++;
+	}
+	return;
 }
 
 void positionShipsPlayer(int grid[10][10]) {
@@ -158,7 +203,7 @@ void positionShipsPlayer(int grid[10][10]) {
 					break;
 				}
 				y++;
-				x = 1;
+				x = 2;
 			}
 			first = false;
 		}
@@ -670,6 +715,81 @@ void positionShipsBot(int grid[10][10]) {
 	return;
 }
 
+void playerTurn(int grid[10][10], int discovered[10][10]) {
+	char letters[10]{ 'A','B','C','D','E','F','G','H','I','J' };
+	char cellC;
+	int cell = 0;
+	while (true) {
+		while (true) {
+			cout << endl << " Insert the cell coordinate(letter)" << endl;
+			cin >> cellC;
+			bool found = false;
+			for (int i = 0;i < 10;i++) {
+				if (cellC == letters[i] || toupper(cellC) == letters[i]) {
+					found = true;
+				}
+			}
+			if (found) {
+				break;
+			}
+			cout << " Insert a valid coordinate" << endl << endl;
+		}
+		cellC = toupper(cellC);
+		switch (cellC) {
+		case 'A':
+			cell = 0;
+			break;
+		case 'B':
+			cell = 1;
+			break;
+		case 'C':
+			cell = 2;
+			break;
+		case 'D':
+			cell = 3;
+			break;
+		case 'E':
+			cell = 4;
+			break;
+		case 'F':
+			cell = 5;
+			break;
+		case 'G':
+			cell = 6;
+			break;
+		case 'H':
+			cell = 7;
+			break;
+		case 'I':
+			cell = 8;
+			break;
+		case 'J':
+			cell = 9;
+			break;
+		}
+		cout << endl << " Insert the cell coordinate(number)" << endl;
+		int cellI = inputControl(1, 10) - 1;
+		if (discovered[cellI][cell] == 1) {
+			cout << endl << "Cell already discovered" << endl<<endl;
+			continue;
+		}
+		discovered[cellI][cell] = 1;
+		if (grid[cellI][cell] == 0) {
+			grid[cellI][cell] = 1;
+		}
+		break;
+	}
+	return;
+}
+
+void botTurn(int grid[10][10], int discovered[10][10]) {
+
+}
+
+void winControl(int grid[10][10],int discovered[10][10]) {
+
+}
+
 void battleship() {
 	
 
@@ -677,7 +797,9 @@ void battleship() {
 	string message = "";
 	
 	int gridP[10][10];
+	int discoveredP[10][10];
 	int gridB[10][10];
+	int discoveredB[10][10];
 	system("cls");
 	int load = 0;
 	while (true) {
@@ -699,10 +821,13 @@ void battleship() {
 	if (load == 1) {
 		createGrid(gridB);
 		createGrid(gridP);
+		createGrid(discoveredP);
+		createGrid(discoveredB);
 		positionShipsPlayer(gridP);
 		positionShipsBot(gridB);
-		printGrid(gridP);
-		printGrid(gridB);
+		playerTurn(gridB, discoveredP);
+		system("cls");
+		printDiscovered(gridB,discoveredP);
 	}
 	else if (load == 2) {
 		//to do
