@@ -11,8 +11,9 @@
 using namespace std;
 
 const string BATTLESHIP = "battleship.txt";
+const string BATTLESHIP2 = "battleship2.txt";
 
-void save(int gridP[10][10],int discoveredP[10][10],int gridB[10][10],int discoveredB[10][10]) {
+void saveGrids(int gridP[10][10],int discoveredP[10][10],int gridB[10][10],int discoveredB[10][10]) {
 	ofstream file(BATTLESHIP);
 	if (!file.is_open()) {
 		return;
@@ -93,6 +94,91 @@ void loadGrids(int gridP[10][10], int discoveredP[10][10], int gridB[10][10], in
 	file.close();
 }
 
+void saveTwo(int gridP1[10][10], int gridP2[10][10], int discoveredP1[10][10], int discoveredP2[10][10], string p1, string p2) {
+	ofstream file(BATTLESHIP2);
+	if (!file.is_open()) {
+		return;
+	}
+	file << p1 << ";" << p2 << ";" << endl;
+	for (int i = 0;i < 10;i++) {
+		for (int j = 0;j < 10;j++) {
+			file << gridP1[j][i] << ";";
+		}
+	}
+	file << endl;
+	for (int i = 0;i < 10;i++) {
+		for (int j = 0;j < 10;j++) {
+			file << gridP2[j][i] << ";";
+		}
+	}
+	file << endl;for (int i = 0;i < 10;i++) {
+		for (int j = 0;j < 10;j++) {
+			file << discoveredP1[j][i] << ";";
+		}
+	}
+	file << endl;for (int i = 0;i < 10;i++) {
+		for (int j = 0;j < 10;j++) {
+			file << discoveredP2[j][i] << ";";
+		}
+	}
+	file.close();
+}
+
+void loadTwo(int gridP1[10][10], int gridP2[10][10], int discoveredP1[10][10], int discoveredP2[10][10], string &p1, string &p2) {
+	ifstream file(BATTLESHIP2);
+	if (!file.is_open()) {
+		return;
+	}
+
+	string line;
+	if (getline(file, line)) {
+		stringstream ss(line);
+		getline(ss, p1, ';');
+		getline(ss, p2, ';');
+	}
+	if (getline(file, line)) {
+		stringstream ss(line);
+		string cell;
+		for (int i = 0;i < 10;i++) {
+			for (int j = 0;j < 10;j++) {
+				getline(ss, cell, ';');
+				gridP1[j][i] = stoi(cell);
+			}
+		}
+	}
+	if (getline(file, line)) {
+		stringstream ss(line);
+		string cell;
+		for (int i = 0;i < 10;i++) {
+			for (int j = 0;j < 10;j++) {
+				getline(ss, cell, ';');
+				gridP2[j][i] = stoi(cell);
+			}
+		}
+	}
+	if (getline(file, line)) {
+		stringstream ss(line);
+		string cell;
+		for (int i = 0;i < 10;i++) {
+			for (int j = 0;j < 10;j++) {
+				getline(ss, cell, ';');
+				discoveredP1[j][i] = stoi(cell);
+			}
+		}
+	}
+	if (getline(file, line)) {
+		stringstream ss(line);
+		string cell;
+		for (int i = 0;i < 10;i++) {
+			for (int j = 0;j < 10;j++) {
+				getline(ss, cell, ';');
+				discoveredP2[j][i] = stoi(cell);
+			}
+		}
+	}
+	file.close();
+}
+
 void createGrid(int grid[10][10]) {
 	for (int i = 0;i < 10;i++) {
 		for (int j = 0;j < 10;j++) {
@@ -101,7 +187,7 @@ void createGrid(int grid[10][10]) {
 	}
 }
 
-void printGrid(int grid[10][10]) {
+void printGridB(int grid[10][10]) {
 
 	cout << "     1  2  3  4  5  6  7  8  9  10" << endl;
 	cout << "   +------------------------------" << endl;
@@ -1089,7 +1175,7 @@ bool botTurn(int grid[10][10], int discovered[10][10],bool &hit,string &lastMove
 	}
 }
 
-bool winControl(int grid[10][10],int discovered[10][10]) {
+bool winControlB(int grid[10][10],int discovered[10][10]) {
 	for (int i = 0;i < 10;i++) {
 		for (int j = 0;j < 10;j++) {
 			if (grid[j][i] >= 2 && grid[j][i] <= 7) {
@@ -1102,14 +1188,27 @@ bool winControl(int grid[10][10],int discovered[10][10]) {
 	return true;
 }
 
+void instructionsB() {
+	cout << "--------------" << endl;
+	cout << " INSTRUCTIONS " << endl;
+	cout << "--------------" << endl << endl;
+
+	cout << "To move around the ships" << endl;
+	cout << "you use arrows keys." << endl;
+	cout << "To rotate them you use space" << endl;
+	cout << "and for placing them simply press enter" << endl;
+	cout << endl << "(Press enter to start the game)" << endl;
+	cin.get();
+}
+
 void battleship() {
 	srand(time(0));
 
 	vector <string> l = { "New game","Load game","Exit" };
 	vector <string> s = { "One player","Two player","Exit" };
 	string message = "";
-	
-	
+
+
 	system("cls");
 	int load = 0;
 
@@ -1146,6 +1245,9 @@ void battleship() {
 			createGrid(gridP);
 			createGrid(discoveredP);
 			createGrid(discoveredB);
+			system("cls");
+			instructionsB();
+			system("cls");
 			positionShipsPlayer(gridP);
 			positionShipsBot(gridB);
 			bool won = false;
@@ -1155,14 +1257,15 @@ void battleship() {
 					bool ship = playerTurn(gridB, discoveredP);
 					system("cls");
 					printDiscovered(gridB, discoveredP);
-					won = winControl(gridB, discoveredP);
+					won = winControlB(gridB, discoveredP);
 					if (won) {
 						system("cls");
-						printGrid(gridB);
+						printGridB(gridB);
 						cout << endl << "YOU WIN" << endl;
+						ofstream(BATTLESHIP, ios::trunc).close();
 						break;
 					}
-					save(gridP, discoveredP, gridB, discoveredB);
+					saveGrids(gridP, discoveredP, gridB, discoveredB);
 					if (ship) {
 						continue;
 					}
@@ -1180,16 +1283,17 @@ void battleship() {
 					cout << "  BOT TURN  " << endl;
 					cout << "------------" << endl << endl;
 					printDiscovered(gridP, discoveredB);
-					won = winControl(gridP, discoveredB);
+					won = winControlB(gridP, discoveredB);
 					if (won) {
 						system("cls");
-						printGrid(gridP);
+						printGridB(gridP);
 						cout << endl << "THE BOT WINS" << endl;
 						cout << endl << " his board:" << endl << endl;
-						printGrid(gridB);
+						ofstream(BATTLESHIP, ios::trunc).close();
+						printGridB(gridB);
 						break;
 					}
-					save(gridP, discoveredP, gridB, discoveredB);
+					saveGrids(gridP, discoveredP, gridB, discoveredB);
 					cout << endl << "(Press enter to continue)";
 					cin.get();
 					if (ship) {
@@ -1217,14 +1321,15 @@ void battleship() {
 					bool ship = playerTurn(gridB, discoveredP);
 					system("cls");
 					printDiscovered(gridB, discoveredP);
-					won = winControl(gridB, discoveredP);
+					won = winControlB(gridB, discoveredP);
 					if (won) {
 						system("cls");
-						printGrid(gridB);
+						printGridB(gridB);
 						cout << endl << "YOU WIN" << endl;
+						ofstream(BATTLESHIP, ios::trunc).close();
 						break;
 					}
-					save(gridP, discoveredP, gridB, discoveredB);
+					saveGrids(gridP, discoveredP, gridB, discoveredB);
 					cout << endl << "(Press enter to continue)";
 					cin.get();
 					if (ship) {
@@ -1242,16 +1347,17 @@ void battleship() {
 					cout << "  BOT TURN  " << endl;
 					cout << "------------" << endl << endl;
 					printDiscovered(gridP, discoveredB);
-					won = winControl(gridP, discoveredB);
+					won = winControlB(gridP, discoveredB);
 					if (won) {
 						system("cls");
-						printGrid(gridP);
+						printGridB(gridP);
 						cout << endl << "THE BOT WINS" << endl;
-						cout << endl << " his board:" << endl << endl;
-						printGrid(gridB);
+						cout << endl << " His board:" << endl << endl;
+						ofstream(BATTLESHIP, ios::trunc).close();
+						printGridB(gridB);
 						break;
 					}
-					save(gridP, discoveredP, gridB, discoveredB);
+					saveGrids(gridP, discoveredP, gridB, discoveredB);
 					cout << endl << "(Press enter to continue)";
 					cin.get();
 					if (ship) {
@@ -1277,90 +1383,187 @@ void battleship() {
 		int discoveredP1[10][10];
 		int discoveredP2[10][10];
 		bool win = false;
-		createGrid(gridP1);
-		createGrid(gridP2);
-		createGrid(discoveredP1);
-		createGrid(discoveredP2);
-		system("cls");
-		cout << "--------------" << endl;
-		cout << " Chhose names " << endl;
-		cout << "--------------" << endl<<endl;
-		string p1;
-		string p2;
-		cout << "First player name: ";
-		getline(cin,p1);
-		cout << endl << "Second player name: ";
-		getline(cin, p2);
-		system("cls");
-		cout << p1 << " cover your screen from " << p2 << endl;
-		cout << endl << "(Press enter to start placing the ships)" << endl;
-		cin.get();
-		positionShipsPlayer(gridP1);
-		system("cls");
-		cout << "Pass the computer to " << p2 << endl;
-		cout << endl << "(press enter to start placing the ships)" << endl;
-		cin.get();
-		positionShipsPlayer(gridP2);
 		while (true) {
-			while (true) {
+			load = menu(l, "TWO PLAYER", message);
+			message = "";
+
+			if (load == 3) {
 				system("cls");
-				bool ship = false;
-				ship = twoPlayersTurn(gridP2, discoveredP1, p1);
-				system("cls");
-				win = winControl(gridP2, discoveredP1);
-				if (win) {
-					cout << p1 << " WON!" << endl;
-					break;
-				}
-				if (ship) {
+				return;
+			}
+
+			if (load == 2) {
+				ifstream file(BATTLESHIP2);
+				if (!file.is_open() || file.peek() == ifstream::traits_type::eof()) {
+					message = "No game saved";
 					continue;
 				}
-				break;
+				file.close();
 			}
-			if (win) {
-				break;
-			}
-			printDiscovered(gridP2, discoveredP1);
-			cout << endl << "(Press enter for next turn)" << endl;
-			cin.get();
-			while (true) {
-				bool ship = false;
-				system("cls");
-				ship = twoPlayersTurn(gridP1, discoveredP2, p2);
-				system("cls");
-				win = winControl(gridP1, discoveredP2);
-				if (win) {
-					cout << p2 << " WON!" << endl;
-					break;
-				}
-				if (ship) {
-					continue;
-				}
-				break;
-			}
-			if (win) {
-				break;
-			}
-			printDiscovered(gridP1, discoveredP2);
-			cout << endl << "(Press enter for next turn)" << endl;
-			cin.get();
+			break;
 		}
-		cout << endl << "(Press enter to reveal the grids)" << endl;
-		cin.get();
-		system("cls");
-		cout << "-------------------" << endl;
-		cout << "   " << p1 << "'s grid" << endl;
-		cout << "-------------------" << endl << endl;
-		printGrid(gridP1);
-		cout << endl;
-		cout << "-------------------" << endl;
-		cout << "   " << p2 << "'s grid" << endl;
-		cout << "-------------------" << endl << endl;
-		printGrid(gridP2);
-		cout << endl << endl << "(Press enter to Exit)" << endl;
-		cin.get();
-		system("cls");
-		return;
+		switch (load) {
+		case 1: {
+			createGrid(gridP1);
+			createGrid(gridP2);
+			createGrid(discoveredP1);
+			createGrid(discoveredP2);
+			system("cls");
+			cout << "----------------" << endl;
+			cout << "  SELECT NAMES  " << endl;
+			cout << "----------------" << endl << endl;
+			string p1;
+			string p2;
+			cout << "First player name: ";
+			getline(cin, p1);
+			cout << endl << "Second player name: ";
+			getline(cin, p2);
+			system("cls");
+			instructionsB();
+			system("cls");
+			cout << p1 << " cover your screen from " << p2 << endl;
+			cout << endl << "(Press enter to start placing the ships)" << endl;
+			cin.get();
+			positionShipsPlayer(gridP1);
+			system("cls");
+			cout << "Pass the computer to " << p2 << endl;
+			cout << endl << "(Press enter to start placing the ships)" << endl;
+			cin.get();
+			positionShipsPlayer(gridP2);
+			while (true) {
+				while (true) {
+					system("cls");
+					bool ship = false;
+					ship = twoPlayersTurn(gridP2, discoveredP1, p1);
+					system("cls");
+					saveTwo(gridP1, gridP2, discoveredP1, discoveredP2, p1, p2);
+					win = winControlB(gridP2, discoveredP1);
+					if (win) {
+						cout << p1 << " WON!" << endl;
+						ofstream(BATTLESHIP2, ios::trunc).close();
+						break;
+					}
+					if (ship) {
+						continue;
+					}
+					break;
+				}
+				if (win) {
+					break;
+				}
+				printDiscovered(gridP2, discoveredP1);
+				cout << endl << "(Press enter for next turn)" << endl;
+				cin.get();
+				while (true) {
+					bool ship = false;
+					system("cls");
+					ship = twoPlayersTurn(gridP1, discoveredP2, p2);
+					system("cls");
+					saveTwo(gridP1, gridP2, discoveredP1, discoveredP2, p1, p2);
+					win = winControlB(gridP1, discoveredP2);
+					if (win) {
+						cout << p2 << " WON!" << endl;
+						ofstream(BATTLESHIP2, ios::trunc).close();
+						break;
+					}
+					if (ship) {
+						continue;
+					}
+					break;
+				}
+				if (win) {
+					break;
+				}
+				printDiscovered(gridP1, discoveredP2);
+				cout << endl << "(Press enter for next turn)" << endl;
+				cin.get();
+			}
+			cout << endl << "(Press enter to reveal the grids)" << endl;
+			cin.get();
+			system("cls");
+			cout << "-------------------" << endl;
+			cout << "   " << p1 << "'s grid" << endl;
+			cout << "-------------------" << endl << endl;
+			printGridB(gridP1);
+			cout << endl;
+			cout << "-------------------" << endl;
+			cout << "   " << p2 << "'s grid" << endl;
+			cout << "-------------------" << endl << endl;
+			printGridB(gridP2);
+			cout << endl << endl << "(Press enter to exit)" << endl;
+			cin.get();
+			system("cls");
+			return;
+		}
+		case 2: {
+			string p1, p2;
+			loadTwo(gridP1, gridP2, discoveredP1, discoveredP2, p1, p2);
+			while (true) {
+				while (true) {
+					system("cls");
+					bool ship = false;
+					ship = twoPlayersTurn(gridP2, discoveredP1, p1);
+					system("cls");
+					saveTwo(gridP1, gridP2, discoveredP1, discoveredP2, p1, p2);
+					win = winControlB(gridP2, discoveredP1);
+					if (win) {
+						cout << p1 << " WON!" << endl;
+						ofstream(BATTLESHIP2, ios::trunc).close();
+						break;
+					}
+					if (ship) {
+						continue;
+					}
+					break;
+				}
+				if (win) {
+					break;
+				}
+				printDiscovered(gridP2, discoveredP1);
+				cout << endl << "(Press enter for next turn)" << endl;
+				cin.get();
+				while (true) {
+					bool ship = false;
+					system("cls");
+					ship = twoPlayersTurn(gridP1, discoveredP2, p2);
+					system("cls");
+					saveTwo(gridP1, gridP2, discoveredP1, discoveredP2, p1, p2);
+					win = winControlB(gridP1, discoveredP2);
+					if (win) {
+						cout << p2 << " WON!" << endl;
+						ofstream(BATTLESHIP2, ios::trunc).close();
+						break;
+					}
+					if (ship) {
+						continue;
+					}
+					break;
+				}
+				if (win) {
+					break;
+				}
+				printDiscovered(gridP1, discoveredP2);
+				cout << endl << "(Press enter for next turn)" << endl;
+				cin.get();
+			}
+			cout << endl << "(Press enter to reveal the grids)" << endl;
+			cin.get();
+			system("cls");
+			cout << "-------------------" << endl;
+			cout << "   " << p1 << "'s grid" << endl;
+			cout << "-------------------" << endl << endl;
+			printGridB(gridP1);
+			cout << endl;
+			cout << "-------------------" << endl;
+			cout << "   " << p2 << "'s grid" << endl;
+			cout << "-------------------" << endl << endl;
+			printGridB(gridP2);
+			cout << endl << endl << "(Press enter to exit)" << endl;
+			cin.get();
+			system("cls");
+			return;
+		}
+		}
 	}
 	}
 }

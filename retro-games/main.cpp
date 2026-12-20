@@ -9,6 +9,7 @@
 using namespace std;
 
 int main() {
+	system("");
 	srand(time(0));
 	bool end = false;
 	while (!end) {
