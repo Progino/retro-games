@@ -856,21 +856,148 @@ bool playerTurn(int grid[10][10], int discovered[10][10]) {
 	}
 }
 
-bool botTurn(int grid[10][10], int discovered[10][10]) {
-	while (true) {
-		int cellC = rand() % 10;
-		int cellI = rand() % 10;
-		if (discovered[cellI][cellC] == 1) {
-			continue;
+bool botTurn(int grid[10][10], int discovered[10][10],bool &hit,string &lastMove) {
+	int cellI, cellC;
+	if (hit) {
+		cellC = stoi(lastMove.substr(0, 1));
+		cellI = stoi(lastMove.substr(1, 1));
+		int tries = 20;
+		while (tries > 0) {
+			int p = rand() % 8 + 1;
+			switch (p) {
+			case 1: {
+				if (cellI > 0 && cellC > 0) {
+					cellI--;
+					cellC--;
+					if (discovered[cellI][cellC] == 1) {
+						tries--;
+						continue;
+					}
+				}
+				else {
+					continue;
+				}
+				break;
+			}
+			case 2: {
+				if (cellC > 0) {
+					cellC--;
+					if (discovered[cellI][cellC] == 1) {
+						tries--;
+						continue;
+					}
+				}
+				else {
+					continue;
+				}
+				break;
+			}
+			case 3: {
+				if (cellC > 0 && cellI < 9) {
+					cellC--;
+					cellI++;
+					if (discovered[cellI][cellC] == 1) {
+						tries--;
+						continue;
+					}
+				}
+				else {
+					continue;
+				}
+				break;
+			}
+			case 4: {
+				if (cellI < 9) {
+					cellI++;
+					if (discovered[cellI][cellC] == 1) {
+						tries--;
+						continue;
+					}
+				}
+				else {
+					continue;
+				}
+				break;
+			}
+			case 5: {
+				if (cellI < 9 && cellC < 9) {
+					cellI++;
+					cellC++;
+					if (discovered[cellI][cellC] == 1) {
+						tries--;
+						continue;
+					}
+				}
+				else{
+					continue;
+				}
+				break;
+			}
+			case 6: {
+				if (cellC < 9) {
+					cellC++;
+					if (discovered[cellI][cellC] == 1) {
+						tries--;
+						continue;
+					}
+				}
+				else {
+					continue;
+				}
+				break;
+			}
+			case 7: {
+				if (cellC < 9 && cellI > 0) {
+					cellC++;
+					cellI--;
+					if (discovered[cellI][cellC] == 1) {
+						tries--;
+						continue;
+					}
+				}
+				else {
+					continue;
+				}
+				break;
+			}
+			case 8: {
+				if (cellI > 0) {
+					cellI--;
+					if (discovered[cellI][cellC] == 1) {
+						tries--;
+						continue;
+					}
+				}
+				else {
+					continue;
+				}
+				break;
+			}
+			}
+			break;
 		}
-		discovered[cellI][cellC] = 1;
-		if (grid[cellI][cellC] == 0) {
-			grid[cellI][cellC] = 1;
-			return false;
+	}
+	else {
+		while (true) {
+			cellC = rand() % 10;
+			cellI = rand() % 10;
+			if (discovered[cellI][cellC] == 1) {
+				continue;
+			}
+			break;
 		}
-		else if (grid[cellI][cellC] == 2 || grid[cellI][cellC] == 3 || grid[cellI][cellC] == 4 || grid[cellI][cellC] == 5 || grid[cellI][cellC] == 6 || grid[cellI][cellC] == 7) {
-			return true;
-		}
+	}
+	discovered[cellI][cellC] = 1;
+	if (grid[cellI][cellC] == 0) {
+		grid[cellI][cellC] = 1;
+		hit = false;
+		lastMove = "";
+		return false;
+	}
+	else if (grid[cellI][cellC] == 2 || grid[cellI][cellC] == 3 || grid[cellI][cellC] == 4 || grid[cellI][cellC] == 5 || grid[cellI][cellC] == 6 || grid[cellI][cellC] == 7) {
+		hit = true;
+		lastMove = to_string(cellC) + to_string(cellI);
+		return true;
 	}
 }
 
@@ -897,6 +1024,8 @@ void battleship() {
 	int discoveredP[10][10];
 	int gridB[10][10];
 	int discoveredB[10][10];
+	string lastMove = "";
+	bool hit = false;
 	system("cls");
 	int load = 0;
 	while (true) {
@@ -952,7 +1081,7 @@ void battleship() {
 			}
 			while (true) {
 				system("cls");
-				bool ship = botTurn(gridP, discoveredB);
+				bool ship = botTurn(gridP, discoveredB,hit,lastMove);
 				cout << "------------" << endl;
 				cout << "  BOT TURN  " << endl;
 				cout << "------------" << endl << endl;
@@ -1014,7 +1143,7 @@ void battleship() {
 			}
 			while (true) {
 				system("cls");
-				bool ship = botTurn(gridP, discoveredB);
+				bool ship = botTurn(gridP, discoveredB, hit, lastMove);
 				cout << "------------" << endl;
 				cout << "  BOT TURN  " << endl;
 				cout << "------------" << endl << endl;
