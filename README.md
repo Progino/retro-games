@@ -33,4 +33,9 @@ You can play it against a bot or with your friends. For choosing the cells you u
 ### How to play
 Download the zip, extract everything in the same folder, then open the .exe file and you are ready to go.
 
+## Why?
+Made this game so everybody can play this at any time, with or without wifi, and most important for free.
+
+## How?
+made it using visual studio 2026 community, with c++.
 
